@@ -32,7 +32,7 @@ disc the mod draws from: it loads without one and the MODS page says which is mi
 `default-enabled` (bool, default `true`; `false` ships the mod off until the player turns it on
 on the MODS page, stored as `[mods] enabled = [id]` in the settings file),
 `network-races` (bool, default `true`; `false` keeps the mod's `fallback/` entries and
-`[weapon-stats]` out of LAN and online races and out of the network fingerprint, see below).
+`[weapon-stats]` out of LAN and online races, which then never list the mod, see below).
 No licence still loads but is flagged. Check one with `just mods-check <path>`
 (engine checkout); `just mods-list` shows what the search finds.
 
@@ -41,7 +41,7 @@ No licence still loads but is flagged. Check one with `just mods-check <path>`
 | `[extension]` | `simulation = true` (required with a module), `api = 1`, `memory_pages` (1 to 256, default 16; 2 holds the SDK with a 16 KiB stack), `state_bytes` (optional: leave it out and the module's own `oag_state_len`, which `export!` writes from the `blob!`, is the length; if you write one it must equal it; at most 1,024), `drives_ai_pickup` (bool, default `false`: the engine raises `pickup-fire` for an AI craft holding your pickup wherever it would fire a Turbo; `true` raises nothing for the AI and the module decides from the observation, then `clear_pickup`s) |
 | `[extension.rules]` | `module = "ext/x.wasm"`: runs in every race the mod is on for, every craft, AI too |
 | `[extension.track]` | `module = ...` and `track = "tracks/x.track.toml"`: runs only in a race of that track file, never a disc circuit |
-| `[weapon-stats.<table>.<weapon>]` | Set attributes of the weapon tables of your `titles`, no code and none of the disc's file: `[weapon-stats.elimination.leachbeam]` then `damage = 0.2`. `<table>` is `race` (`WeaponStats_Race.xml`) or `elimination` (Eliminator's); `<weapon>` the lowercase names `[pickup]` uses (`rocket` ... `leachbeam`, `repulser`, `shield`); each key an attribute of that weapon's `<Stats>` in the file's own spelling (`active_time`, `slowShipFactor`, `time`; `rate` is rounds per second) and each value a number. Only attributes the engine decodes; an unknown table, weapon or attribute refuses the mod at load, naming it and listing what is known. It replaces what the disc authors and never adds: an attribute or weapon the table lacks is skipped (the load report says so). The first mod in search order wins an attribute. Applies to every race of that table, the original campaign included (medal targets unchanged), and counts in the LAN fingerprint with its values unless `network-races = false`. Worked example: `oag.rebalance` in `OpenAntiGrav/official-mods` |
+| `[weapon-stats.<table>.<weapon>]` | Set attributes of the weapon tables of your `titles`, no code and none of the disc's file: `[weapon-stats.elimination.leachbeam]` then `damage = 0.2`. `<table>` is `race` (`WeaponStats_Race.xml`) or `elimination` (Eliminator's); `<weapon>` the lowercase names `[pickup]` uses (`rocket` ... `leachbeam`, `repulser`, `shield`); each key an attribute of that weapon's `<Stats>` in the file's own spelling (`active_time`, `slowShipFactor`, `time`; `rate` is rounds per second) and each value a number. Only attributes the engine decodes; an unknown table, weapon or attribute refuses the mod at load, naming it and listing what is known. It replaces what the disc authors and never adds: an attribute or weapon the table lacks is skipped (the load report says so). The first mod in search order wins an attribute. Applies to every race of that table, the original campaign included (medal targets unchanged), and, unless `network-races = false`, makes the mod one a LAN or player-hosted race lists, its values part of its content hash. Worked example: `oag.rebalance` in `OpenAntiGrav/official-mods` |
 | `[channels]` | `publishes = ["<mod id>/<name>"]`, `listens = [...]`: the event channels the mod's modules send on and hear (see below). Names are `<mod id>/<name>` (lowercase letters, digits, `-`, `_`; the id may also have `.`); a published one starts with this mod's own id. Malformed, repeated or foreign-namespace names refuse the mod at load, by name. The MODS page shows SENDS and HEARS, and **NO ONE SENDS** when a listened channel is sent by no mod (or track file) that is on |
 | `[effects]` | `name = "fx/name.toml"`: parametric particle effects. A guest fires one by its key (`reply.fire_mod_effect(&craft, "sputter")`); a key the manifest lacks faults the module, naming it |
 | `[shaders]` | `name = "fx/name.wgsl"` (`.wgsl` or `.wesl`): your own fragment shaders, see "Shaders". A guest names one by its key (`reply.screen_fill_shaded(&craft, rgba, "wormhole")`), an effect's `shader` key the same; a key the manifest lacks faults the module, naming it |
@@ -62,10 +62,14 @@ name no disc or DLC holds (after the DLC, before the engine's own fallback; a pl
 manifest's `titles` leaves out is ignored). It cannot replace disc data. A mode that loads data
 of its own (Detonator) is offered on a title only where all of it resolves, so such a mod can
 turn a mode on: `oag.detonator-pulse` in `OpenAntiGrav/official-mods` is the worked example.
-A mod with fallback entries or `[weapon-stats]` counts in the LAN fingerprint (engine ADR-0100,
-ADR-0102), unless its manifest says `[mod] network-races = false` (absent: true): then no LAN or
-online race applies them and they do not count. The key governs those two only, not rows,
-strings, effects, tracks, campaigns or modules. A mod with a
+**Network races** (engine ADR-0103): a mod with fallback entries, `[weapon-stats]`, a track, a
+campaign or a simulation module is a **race mod** unless `[mod] network-races = false` (absent:
+true; then no LAN or online race lists or mounts it). A LAN or player-hosted room lists the race
+mods its host has on by **content hash** (SHA-256 over the modules, `fallback/`, `tracks/`,
+`campaigns/` and `[weapon-stats]`; the id and version are only shown). A joiner needs each one
+installed, on or off, and the race mounts the host's set; a missing one is named. So any change
+to those files makes it another mod, and an installed copy that differs cannot join. Rows,
+strings and effects are not part of the hash. A mod with a
 module needs an engine built with the `extensions` feature; the web page and iOS have none, and
 list a mod that is only a module (no tracks, campaigns or fallback entries) dimmed, as unavailable. No module runs in an
 original campaign or a network race; a race running one is MODDED: it records its inputs and the replay header names the module by id, version and SHA-256 (a replay or a screenshot of the race is rebuilt only with that exact build of the module), and it sets no ghost.
@@ -624,8 +628,7 @@ A `choice` row on a mod page whose `setting` is `mod.<id>.<key>` and whose `valu
 `values`, `n` the row's place among the mod's own choice rows in file order (first 4 rows). Nothing
 saved takes the row's `default`; a value the list lacks is 0. A row declares `scope = "sim"` (the
 default) or `scope = "view"`. **`sim`**: the pick reaches the simulation tick and is part of the race's
-identity (state hash, replay, LAN and lobby fingerprint as `id@version#row=pick`, and the host's or
-lobby's pick online), so two machines on different picks are refused. **`view`** (a view quality, a
+identity (state hash and replay; in a LAN or player-hosted room the race takes the host's pick). **`view`** (a view quality, a
 tint): the simulation call always reads the row's `default`, only a second outputs-only call reads this
 device's pick, and it is no part of the identity. In that second call only the drawn commands
 (`fire_effect`, `fire_mod_effect`, `screen_fill`, `fov_offset`, `draw_beam`, `set_shader_param`,
