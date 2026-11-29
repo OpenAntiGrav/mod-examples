@@ -573,7 +573,9 @@ untagged rendering mesh is art. Export writes `name.track.toml` plus `name.glb`.
   what to draw (`draw = "image" | "text" | "label" | "corners" | "dots" | "clip" | "fill" | "meter"`; `fill` is a solid
   rectangle from `at`, `size` and `colour`; `meter` is 2048's row of seven triangles filling with the load) in a `grid`
   of its own pixels, with `asset` and `source` role names the title resolves; an element it cannot
-  resolve is skipped and named in the load report. Try it:
+  resolve is skipped and named in the load report. An element's optional `edge = "top"` or
+  `"bottom"` holds it to that window edge on a surface taller than the `grid` (title and footer
+  marks); unmarked elements stay put, and a ground `fill` covering the grid grows by itself. Try it:
   `oag-game <disc> --loading-screen 0/1 --loading-step race --track-file x.track.toml --ticks 60 --screenshot out.png`.
   A whole title's screen is replaced the same way as any fallback file, by path:
   `overrides/wipeout-hd/Data/XML/LoadingScreen_HD.toml`, no `oag-mod.toml` key.
