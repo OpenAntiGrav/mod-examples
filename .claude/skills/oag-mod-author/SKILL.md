@@ -494,6 +494,9 @@ art, so set a self-lit part's `Col` after the bake.
    `just play` builds with the `extensions` feature and finds the examples. Mods run by
    default; `OAG_NO_EXTENSIONS=1 just play` builds without. `OAG_MODS=<dir list>` replaces the whole search path.
 5. Turn a mod on or off on the MODS page. `just pack-mod <folder>` writes a `.oagmod`.
+   RACE AGAIN and RESTART RACE start the race again with the modules and files it was loaded
+   with: after rebuilding a module or editing a mod file, leave to the menus and launch again
+   (turning a mod on or off, or changing a pick, loads it anew).
 6. Debugging: the `Dev` overlay shows per module fuel and the fault tick; the boot log and load
    report name a module left out, a missing asset or an effect that drew nothing.
 
