@@ -563,7 +563,7 @@ first in search order. A `texture` is a file of your mod (PNG or `.oagmask`) or 
 web page draws it. The MODS page shows EFFECTS under ADDS. A file that fails to load keeps the disc's
 effect and the load report names it (`mod <id>: effect <name> left out: ...`). Check what loaded with
 `RUST_LOG=debug`: `mod <id>: effect <name> (fx/...) plays on <trigger> in place of the disc's`.
-Worked example: `oag.own-rockets` in `OpenAntiGrav/official-mods`.
+Worked example: `oag.rocket-fx` in `OpenAntiGrav/official-mods`.
 
 ## Tracks, triggers and Blender
 
