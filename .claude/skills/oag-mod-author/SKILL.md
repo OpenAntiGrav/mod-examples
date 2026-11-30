@@ -43,7 +43,7 @@ No licence still loads but is flagged. Check one with `just mods-check <path>`
 | `[extension.track]` | `module = ...` and `track = "tracks/x.track.toml"`: runs only in a race of that track file, never a disc circuit |
 | `[weapon-stats.<table>.<weapon>]` | Set attributes of the weapon tables of your `titles`, no code and none of the disc's file: `[weapon-stats.elimination.leachbeam]` then `damage = 0.2`. `<table>` is `race` (`WeaponStats_Race.xml`) or `elimination` (Eliminator's); `<weapon>` the lowercase names `[pickup]` uses (`rocket` ... `leachbeam`, `repulser`, `shield`); each key an attribute of that weapon's `<Stats>` in the file's own spelling (`active_time`, `slowShipFactor`, `time`; `rate` is rounds per second) and each value a number. Only attributes the engine decodes; an unknown table, weapon or attribute refuses the mod at load, naming it and listing what is known. It replaces what the disc authors and never adds: an attribute or weapon the table lacks is skipped (the load report says so). The first mod in search order wins an attribute. Applies to every race of that table, the original campaign included (medal targets unchanged), and, unless `network-races = false`, makes the mod one a LAN or player-hosted race lists, its values part of its content hash. Worked example: `oag.rebalance` in `OpenAntiGrav/official-mods` |
 | `[channels]` | `publishes = ["<mod id>/<name>"]`, `listens = [...]`: the event channels the mod's modules send on and hear (see below). Names are `<mod id>/<name>` (lowercase letters, digits, `-`, `_`; the id may also have `.`); a published one starts with this mod's own id. Malformed, repeated or foreign-namespace names refuse the mod at load, by name. The MODS page shows SENDS and HEARS, and **NO ONE SENDS** when a listened channel is sent by no mod (or track file) that is on |
-| `[effects]` | `name = "fx/name.toml"`: parametric particle effects. A guest fires one by its key (`reply.fire_mod_effect(&craft, "sputter")`); a key the manifest lacks faults the module, naming it |
+| `[effects]` | `name = "fx/name.toml"`: parametric particle effects. A guest fires one by its key (`reply.fire_mod_effect(&craft, "sputter")`); a key the manifest lacks faults the module, naming it. `name = { file = "fx/name.toml", as = ... }` instead plays the effect on a disc trigger in place of the disc's, no module needed: see "Effects that take over a trigger" |
 | `[shaders]` | `name = "fx/name.wgsl"` (`.wgsl` or `.wesl`): your own fragment shaders, see "Shaders". A guest names one by its key (`reply.screen_fill_shaded(&craft, rgba, "wormhole")`), an effect's `shader` key the same; a key the manifest lacks faults the module, naming it |
 | `[sounds]` | `name = "sounds/name.wav"`: your own sounds, 16-bit PCM WAV (mono or stereo, any rate, at most 4 MiB), never a game's audio. A guest plays one with `play_mod_sound` by its key; a file that fails to decode plays nothing and the load report names it |
 | `[icons]` | `name = "path.png"` or `"path.svg"`: icons for `hud_mod_icon` and `[pickup]` (missing or unreadable draws nothing, load report names the file and the error). An **SVG** is rasterised at load, off the render thread, at the exact pixel size the pickup slot has on screen, and again (still off the render thread) when the window size or Safe Area changes, so a hard edge stays one texel wide at every size; `hud_mod_icon` draws it at that slot size where the HUD has a pickup slot, else at its declared size; its `width`/`height` (or viewBox) set the aspect and, on Pure, the size in layout units. No `<text>` (a text node draws nothing: convert it to paths) and no `<image>` (never read). A PNG is drawn as authored and scaled, so pixel art stays a PNG. See `energy-turbo/icons/energy.svg` |
@@ -539,6 +539,31 @@ screen keep the disc's picture. Engine `docs/tools/mods.md`, "Texture packs".
 `alpha`, `colour`, `texture`, `shader`). Plays at the craft's nozzle (hull back end). A texture is a
 PNG of the mod or a disc texture by name (`{ entry = "...", name = "..." }`). A broken file
 draws nothing and is named in the load report. Format: engine `docs/formats/mod-effect.md`.
+
+## Effects that take over a trigger
+
+A data-only mod can replace a disc effect: give an `[effects]` entry an `as`.
+
+```toml
+[effects]
+flight = { file = "fx/flight.toml", as = "rocket-flare" }
+flight-ps2 = { file = "fx/flight_ps2.toml", as = { trigger = "rocket-flare", title = "wipeout-pulse", platform = "ps2" } }
+hits = { file = "fx/hit.toml", as = ["craft-blast", { trigger = "track-blast", title = "wipeout-pulse" }] }
+```
+
+`as` is a trigger name, a `{ trigger, title?, platform? }` table, or a list of either. No `title` is
+every title in the manifest's `titles`; no `platform` (`psp`, `ps2`; only Pulse has `ps2`) every
+pressing. Trigger names are the engine's, in kebab case, listed in `mod.tosd` (`types.trigger-name`):
+the rocket's are `rocket-flare` (rides the Rocket), `track-blast`, `craft-blast`. Refused at load,
+naming the entry: an unknown trigger, key or platform, a `title` outside `titles`, a pressing the
+title lacks, an empty list, two claims on one trigger with the same title and platform. The most
+specific claim wins within a mod (title and platform, title, platform, neither); between mods the
+first in search order. A `texture` is a file of your mod (PNG or `.oagmask`) or a disc texture; a
+`shader` key and `axis` are not used. It changes only the picture: no LAN or replay identity, and the
+web page draws it. The MODS page shows EFFECTS under ADDS. A file that fails to load keeps the disc's
+effect and the load report names it (`mod <id>: effect <name> left out: ...`). Check what loaded with
+`RUST_LOG=debug`: `mod <id>: effect <name> (fx/...) plays on <trigger> in place of the disc's`.
+Worked example: `oag.own-rockets` in `OpenAntiGrav/official-mods`.
 
 ## Tracks, triggers and Blender
 
