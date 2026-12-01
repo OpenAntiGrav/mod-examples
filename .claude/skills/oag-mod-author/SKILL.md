@@ -536,7 +536,10 @@ screen keep the disc's picture. Engine `docs/tools/mods.md`, "Texture packs".
 `fx/<name>.toml` with `toml-schema = { location = ".../v1/effect.tosd", version = "1.0.0" }`,
 `axis = "rear" | "up"` and up to 64 `[[emitter]]` tables (`duration`, `interval`,
 `per-emission`, `lifetime`, `speed`, `spread`, `drag`, `gravity`, `live-cap`, `blend`, `size`,
-`alpha`, `colour`, `texture`, `shader`). Plays at the craft's nozzle (hull back end). A texture is a
+`alpha`, `colour`, `texture`, `shader`, `streak`, `inherit-velocity`). `streak = <0..8>` draws
+each particle as a bar from its last tick's position to this one's, reaching that many half-sizes
+past each end; `inherit-velocity = <0..1>` is the share of the craft's velocity a particle keeps
+(only where the effect is fired carrying one, as `trail-hitship` is). Plays at the craft's nozzle (hull back end). A texture is a
 PNG of the mod or a disc texture by name (`{ entry = "...", name = "..." }`). A broken file
 draws nothing and is named in the load report. Format: engine `docs/formats/mod-effect.md`.
 
