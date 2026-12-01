@@ -1,0 +1,4 @@
+# Grid Order's own text.
+[strings]
+OAG_MENU_GRID_ORDER = { text = "GRID ORDER", human = false }
+OAG_GRID_ORDER_RULE = { text = "LATER LEGS BY", human = false }

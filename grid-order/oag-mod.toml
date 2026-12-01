@@ -1,0 +1,20 @@
+# Grid Order: a Tournament's later legs grid the way the player picks on its settings page. The
+# example of `[tournament] grid` (OpenAntiGrav's docs/tools/mods.md, "Tournament grid"): no
+# module and no code, a setting of its own that names one of the engine's rules. Off until
+# turned on.
+
+toml-schema = { location = "https://oag.topaxi.com/mods/schemas/v1/mod.tosd", version = "1.0.0" }
+
+[mod]
+id = "oag.grid-order"
+name = "Grid Order"
+version = "1.0.0"
+authors = ["The OpenAntiGrav contributors"]
+license = "MIT OR Apache-2.0"
+description = "A tournament's later legs grid by the standings or by the last leg's finish, your craft among the others, in place of starting you last."
+repository = "https://github.com/OpenAntiGrav/mod-examples"
+titles = ["wipeout-pulse", "wipeout-pure", "wipeout-hd", "wipeout-omega-collection", "wipeout-2048"]
+default-enabled = false
+
+[tournament]
+grid = "mod.oag.grid-order.order"

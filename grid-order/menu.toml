@@ -1,0 +1,20 @@
+# Grid Order's one setting, on the MODS page's SETTINGS row while the mod is on. The pick is
+# saved under [mod_settings."oag.grid-order"]; the engine reads the two values below
+# (`[tournament] grid` in oag-mod.toml names this row).
+
+toml-schema = { location = "https://oag.topaxi.com/mods/schemas/v1/mod-menu.tosd", version = "1.0.0" }
+
+settings = "grid-order"
+
+[[page]]
+id = "grid-order"
+title = "GRID ORDER"
+title_string_id = "OAG_MENU_GRID_ORDER"
+
+[[page.entry]]
+kind = "choice"
+label = "LATER LEGS BY"
+string_id = "OAG_GRID_ORDER_RULE"
+setting = "mod.oag.grid-order.order"
+values = ["overall standing", "previous leg"]
+default = "overall standing"
