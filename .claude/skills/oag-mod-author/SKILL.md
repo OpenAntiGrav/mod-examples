@@ -104,6 +104,7 @@ progression = "ramp"    # flat (default: every cell at the base) | ramp (first c
   down the left of the HUD). Under `fury` the medal targets are points, and the race ends when a craft reaches the gold
   target (200 with no gold). `rules` on another mode refuses the campaign by name; `fury` on a title without it refuses
   the event when it is confirmed.
+  The in-game editor writes it from its `ELIMINATOR FURY` mode (an `elimination` event, no medals: its targets would be points).
 - The in-game editor (Pulse: RACE CAMPAIGN, NEW CAMPAIGN) writes the same two keys from its campaign page, and can fill the
   whole grid from a seed; what it writes is an ordinary file you can open and edit.
 
