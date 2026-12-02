@@ -99,6 +99,11 @@ progression = "ramp"    # flat (default: every cell at the base) | ramp (first c
   and a better tier counts as the lesser one it beats. Records store the tier by name, so renaming a tier forgets it.
   Tiers beyond gold, silver and bronze show their colour and word and stand in for the nearest standard tier below them
   for the trophy and jingle. See `example-campaign` (platinum above gold).
+- **Eliminator rules.** An `elimination` event may set `rules = "native"` (default: the title's own, kills) or
+  `rules = "fury"` (HD/Fury's Eliminator on a title that plays it, today Pulse: points, the L1 half turn, a field strip
+  down the left of the HUD). Under `fury` the medal targets are points, and the race ends when a craft reaches the gold
+  target (200 with no gold). `rules` on another mode refuses the campaign by name; `fury` on a title without it refuses
+  the event when it is confirmed.
 - The in-game editor (Pulse: RACE CAMPAIGN, NEW CAMPAIGN) writes the same two keys from its campaign page, and can fill the
   whole grid from a seed; what it writes is an ordinary file you can open and edit.
 
