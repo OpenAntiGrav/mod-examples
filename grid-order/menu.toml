@@ -2,7 +2,7 @@
 # saved under [mod_settings."oag.grid-order"]; the engine reads the two values below
 # (`[tournament] grid` in oag-mod.toml names this row).
 
-toml-schema = { location = "https://oag.topaxi.com/mods/schemas/v1/mod-menu.tosd", version = "1.0.0" }
+toml-schema = { location = "https://openantigrav.pages.dev/mods/schemas/v1/mod-menu.tosd", version = "1.0.0" }
 
 settings = "grid-order"
 

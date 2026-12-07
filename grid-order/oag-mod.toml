@@ -3,7 +3,7 @@
 # module and no code, a setting of its own that names one of the engine's rules. Off until
 # turned on.
 
-toml-schema = { location = "https://oag.topaxi.com/mods/schemas/v1/mod.tosd", version = "1.0.0" }
+toml-schema = { location = "https://openantigrav.pages.dev/mods/schemas/v1/mod.tosd", version = "1.0.0" }
 
 [mod]
 id = "oag.grid-order"

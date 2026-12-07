@@ -5,7 +5,7 @@
 # recharges energy, and an AI craft low on energy takes it. Raced from RACE REMIX's CUSTOM
 # title. Without the `extensions` feature the track races as a plain loop.
 
-toml-schema = { location = "https://oag.topaxi.com/mods/schemas/v1/mod.tosd", version = "1.0.0" }
+toml-schema = { location = "https://openantigrav.pages.dev/mods/schemas/v1/mod.tosd", version = "1.0.0" }
 
 [mod]
 id = "oag.checkpoint-circuit"

@@ -3,7 +3,7 @@
 # WGSL file in fx/. Drawn only, never hashed; it does nothing to the race. Logic is in
 # guest/src/lib.rs; ext/tether.wasm is `guest/build.sh`'s output, committed.
 
-toml-schema = { location = "https://oag.topaxi.com/mods/schemas/v1/mod.tosd", version = "1.0.0" }
+toml-schema = { location = "https://openantigrav.pages.dev/mods/schemas/v1/mod.tosd", version = "1.0.0" }
 
 [mod]
 id = "oag.tether"

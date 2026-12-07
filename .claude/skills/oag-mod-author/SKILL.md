@@ -22,7 +22,7 @@ One folder per mod, each with `oag-mod.toml` at its root. Examples to copy:
 
 ## The manifest, `oag-mod.toml`
 
-Starts with `toml-schema = { location = "https://oag.topaxi.com/mods/schemas/v1/mod.tosd", version = "1.0.0" }`.
+Starts with `toml-schema = { location = "https://openantigrav.pages.dev/mods/schemas/v1/mod.tosd", version = "1.0.0" }`.
 `[mod]`: `id` (lowercase letters, digits, `.`, `-`, `_`), `name`, `version` (semver),
 `authors`, `license` (SPDX) or `license-file`, `description`, optional `repository`,
 `homepage`, `keywords`, `titles` (a mod whose `titles` leave out the running title is not loaded or offered on it; a texture pack's are filled from its `[games]` serials when absent; slugs: `wipeout-pulse`, `wipeout-pure`, `wipeout-hd`,

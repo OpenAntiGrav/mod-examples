@@ -8,7 +8,7 @@
 # The slot field is 7 columns (x 0-6) by 4 or 5 rows (y 0-4): odd columns sit half a
 # hex lower, and a hex's neighbours are the six around it.
 
-toml-schema = { location = "https://oag.topaxi.com/mods/schemas/v1/campaign.tosd", version = "1.0.0" }
+toml-schema = { location = "https://openantigrav.pages.dev/mods/schemas/v1/campaign.tosd", version = "1.0.0" }
 
 # The medals this campaign awards, best first. Leave the list out and the title's own gold,
 # silver and bronze apply. Gold, silver and bronze keep the title's words and trophies; a tier

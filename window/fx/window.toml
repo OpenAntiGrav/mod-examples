@@ -1,6 +1,6 @@
 # The window's surface: one particle drawn by fx/window.wgsl, standing for the guest's `STANDS`.
 
-toml-schema = { location = "https://oag.topaxi.com/mods/schemas/v1/effect.tosd", version = "1.0.0" }
+toml-schema = { location = "https://openantigrav.pages.dev/mods/schemas/v1/effect.tosd", version = "1.0.0" }
 
 axis = "up"
 

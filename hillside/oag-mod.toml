@@ -4,7 +4,7 @@
 # campaign in another mod can race it as `oag.hillside:tracks/hillside.track.toml`
 # (example-campaign does). Records and ghosts key as `foreign:hillside`.
 
-toml-schema = { location = "https://oag.topaxi.com/mods/schemas/v1/mod.tosd", version = "1.0.0" }
+toml-schema = { location = "https://openantigrav.pages.dev/mods/schemas/v1/mod.tosd", version = "1.0.0" }
 
 [mod]
 id = "oag.hillside"

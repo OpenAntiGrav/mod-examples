@@ -3,7 +3,7 @@
 # `extensions` cargo feature, in races with weapons. Rules are in guest/src/lib.rs;
 # ext/energy_turbo.wasm is `guest/build.sh`'s output, committed.
 
-toml-schema = { location = "https://oag.topaxi.com/mods/schemas/v1/mod.tosd", version = "1.0.0" }
+toml-schema = { location = "https://openantigrav.pages.dev/mods/schemas/v1/mod.tosd", version = "1.0.0" }
 
 [mod]
 id = "oag.energy-turbo"

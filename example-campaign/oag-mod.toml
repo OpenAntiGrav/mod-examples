@@ -5,7 +5,7 @@
 # (docs/tools/mods.md). It races Hillside out of the track-only mod `oag.hillside`,
 # so without that mod installed the campaign is not offered.
 
-toml-schema = { location = "https://oag.topaxi.com/mods/schemas/v1/mod.tosd", version = "1.0.0" }
+toml-schema = { location = "https://openantigrav.pages.dev/mods/schemas/v1/mod.tosd", version = "1.0.0" }
 
 [mod]
 id = "oag.example-campaign"

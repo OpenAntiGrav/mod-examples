@@ -4,7 +4,7 @@
 # engine's: ticks (60 a second), world units per tick (negative gravity rises), degrees.
 # See schemas/v1/effect.tosd and docs/formats/mod-effect.md.
 
-toml-schema = { location = "https://oag.topaxi.com/mods/schemas/v1/effect.tosd", version = "1.0.0" }
+toml-schema = { location = "https://openantigrav.pages.dev/mods/schemas/v1/effect.tosd", version = "1.0.0" }
 
 axis = "rear"
 

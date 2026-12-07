@@ -7,7 +7,7 @@
 # The module is built from guest/ (`guest/build.sh`); ext/wall_penalty.wasm is that
 # build, committed.
 
-toml-schema = { location = "https://oag.topaxi.com/mods/schemas/v1/mod.tosd", version = "1.0.0" }
+toml-schema = { location = "https://openantigrav.pages.dev/mods/schemas/v1/mod.tosd", version = "1.0.0" }
 
 [mod]
 id = "oag.wall-penalty"
