@@ -103,6 +103,9 @@ progression = "ramp"    # flat (default: every cell at the base) | ramp (first c
 - **Medal-count unlocks.** `unlock = { earned = { medal = "gold", count = 10 } }` opens an event once that many events
   of the campaign hold at least that medal (`medal` defaults to `gold`, `any` is allowed). It adds to `requires`
   (both must hold) and cannot be combined with `open`.
+- **Gate, then neighbours.** `neighbours = true` beside `requires` or `earned` keeps the event locked until they hold,
+  then opens it by the title's neighbour rule rather than at once. Gate a tier's start event alone and give every other
+  event the gate plus `neighbours`, so paths open from the start hex.
 - **Platforms.** `[campaign] platforms = ["psp"]` offers the campaign only on those consoles' sources (`psp`, `ps2`,
   `ps3`, `vita`, `ps4`); `titles` cannot tell Pulse's PSP and PS2 releases apart.
 - **Another disc's circuit** (`track = "wipeout-pure:Karbonis"`): any circuit that disc declares, `Classic` and `Zone`
