@@ -121,6 +121,8 @@ progression = "ramp"    # flat (default: every cell at the base) | ramp (first c
 
 ## The guest SDK, `oag-ext` (`crates/ext` in the engine)
 
+Full API reference of `oag-ext` and `oag-ext-abi`: <https://openantigrav.pages.dev/mods/sdk/>.
+
 Rust, `no_std`, no `alloc`, no `unsafe`. Implement `Extension`, declare the state with
 `blob!`, name the type in `export!`.
 
