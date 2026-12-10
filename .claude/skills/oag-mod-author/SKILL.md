@@ -537,8 +537,8 @@ it a name, release and licence (`oag-mod init-pack <folder>` writes a starting o
 rewrites an existing one). It replaces a PSP disc's `.vex` textures (hulls, tracks), whole-image
 `.mip` textures, the race HUD's sprite sheet and the fonts the HUD draws with by PPSSPP's key, at
 the picture's own size (a PNG or a PPSSPP `.zim`; a font picture must be a whole multiple of the
-atlas, the same on both axes, at most 8192 a side). The front end's menus, boot art and loading
-screen keep the disc's picture. Engine `docs/tools/mods.md`, "Texture packs".
+atlas, the same on both axes, at most 8192 a side). While it is on it also draws the front end's
+faces, art and 3D models (the Ship Select craft); on Pure the faces and art stay the disc's. Engine `docs/tools/mods.md`, "Texture packs".
 
 ## Particle effects
 
