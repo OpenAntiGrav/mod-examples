@@ -109,7 +109,8 @@ progression = "ramp"    # flat (default: every cell at the base) | ramp (first c
 - **Platforms.** `[campaign] platforms = ["psp"]` offers the campaign only on those consoles' sources (`psp`, `ps2`,
   `ps3`, `vita`, `ps4`); `titles` cannot tell Pulse's PSP and PS2 releases apart.
 - **Another disc's circuit** (`track = "wipeout-pure:Karbonis"`): any circuit that disc declares, `Classic` and `Zone`
-  ones included. A tournament names all its legs on one disc.
+  ones included. A tournament names all its legs on one disc. Its weapons, their effects and sounds are the craft's
+  title's (the booted one), so `[weapon-stats]` and `[ai-aim]` are matched against that title, not the circuit's.
 - **Eliminator rules.** An `elimination` event may set `rules = "native"` (default: the title's own, kills) or
   `rules = "fury"` (HD/Fury's Eliminator on a title that plays it, today Pulse: points, the L1 half turn, a field strip
   down the left of the HUD). Under `fury` the medal targets are points, and the race ends when a craft reaches the gold
