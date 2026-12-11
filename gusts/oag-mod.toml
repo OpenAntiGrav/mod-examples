@@ -1,0 +1,29 @@
+# Gusts: every craft is hit now and then by a headwind that takes a share of its thrust for a
+# second. The example of a module that draws random numbers (`oag_ext::random_below`,
+# `chance`): the host gives each module a stream of its own, seeded from the race seed and
+# the mod's id, so a replay and a rollback draw the same gusts. A rules module: it acts on
+# every craft, a person's and the AI's alike. Logic is in guest/src/lib.rs; ext/gusts.wasm is
+# `guest/build.sh`'s output, committed.
+
+toml-schema = { location = "https://openantigrav.pages.dev/mods/schemas/v1/mod.tosd", version = "1.0.0" }
+
+[mod]
+id = "oag.gusts"
+name = "Gusts"
+version = "1.0.0"
+authors = ["The OpenAntiGrav contributors"]
+license = "MIT OR Apache-2.0"
+description = "Random headwinds on every craft"
+repository = "https://github.com/OpenAntiGrav/mod-examples"
+titles = ["wipeout-pulse", "wipeout-pure", "wipeout-hd", "wipeout-omega-collection", "wipeout-2048"]
+default-enabled = false
+
+[extension]
+simulation = true
+api = 1
+memory_pages = 2
+# 8 grid slots of three fields (guest `Wind`); the state's length is the guest's, which the
+# module exports.
+
+[extension.rules]
+module = "ext/gusts.wasm"

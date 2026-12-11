@@ -222,10 +222,34 @@ oag-ext` picks up a newer one. Inside the engine checkout
 `assets/mods/.cargo/config.toml` patches it to the engine's `crates/ext`, so a guest
 under `assets/mods/` always builds against the SDK in that tree.
 
+## Random numbers: `random`, `random_below`, `random_unit`, `chance`
+
+Each module has **a stream of its own** (the host's `oag_core::Rng`), seeded from the race
+seed and the mod's id, kept with the state blob, hashed and rolled back with it: a replay, a
+rollback re-run and a client's prediction draw the same numbers in the same order, and no
+other module's draws (or the race's own `Rng`, which the AI and pickup rolls read) ever move
+it. A second mod, or another load order, leaves your sequence as it was.
+
+- `random() -> u32`: the next number.
+- `random_below(n) -> u32`: `0..n`, every value equally likely (rejection sampling; may take
+  more than one number). Panics on `n == 0`, which faults the module. **Use it, never
+  `random() % n`**, which favours the low values.
+- `random_unit() -> f32`: `[0, 1)`, never 1.0.
+- `chance(p) -> bool`: `true` with probability `p`; always takes exactly one number.
+
+**Call order is behaviour.** A module that draws one more or one fewer number, or in another
+order (or rolls for a different set of crafts), plays a different race: change it only with
+a new mod version. Draw in a fixed order (slot order, not an iteration over a hash). A draw
+inside `wants_race` is a fault (the check sees the race description alone); the view call of a
+tick (a `view` pick that differs) draws from a copy of the stream and leaves it where it was.
+Under `oag_ext::test::Race`, `with_seed(n)` seeds a stand-in stream: a test's numbers are its
+own, not the host's. `gusts/` is the example.
+
 ## Hard rules (the host enforces them)
 
-- **Core wasm only.** Imports: only the `oag` namespace, and ABI 1 offers none. No WASI,
-  threads, atomics. A module importing anything else is refused at load, naming the import.
+- **Core wasm only.** Imports: only the `oag` namespace, and it offers one, `rng_next` (the
+  SDK's `random()` and helpers, below). No WASI, threads, atomics. A module importing anything
+  else, or `rng_next` with another signature, is refused at load, naming the import.
 - **One call per tick, fresh instance.** Nothing in module memory survives. State lives in
   the host-owned blob (`state_bytes`), which the host hashes, snapshots and rolls back.
 - **Events are one tick late**; commands act on the tick being called.
@@ -234,7 +258,9 @@ under `assets/mods/` always builds against the SDK in that tree.
   `pickup_roll` hold until replaced.
 - **Determinism.** `f32` only, no `f64` maths that feeds a command, no `mul_add`, no
   platform transcendentals; the host canonicalises NaN and the SDK refuses non-finite
-  values. No clock, no randomness the host did not give (none is offered in ABI 1).
+  values. No clock, no randomness the host did not give: draw it through
+  `oag_ext::random()`, `random_below(n)`, `random_unit()` and `chance(p)`, never an `f64`, a
+  counter in module memory or a hash of the tick.
 - **Fuel:** 200,000 units per tick, instantiation included (Wall Penalty uses about 1,000 to
   2,500; Energy Turbo about 8,000 to 14,000). Checked at function entry and loop headers.
 - **Memory:** `memory_pages` 1 to 256; the SDK's I/O buffer is 4,096 bytes, its track
