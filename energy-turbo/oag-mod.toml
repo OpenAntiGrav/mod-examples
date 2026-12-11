@@ -11,7 +11,7 @@ name = "Energy Turbo"
 version = "1.0.0"
 authors = ["The OpenAntiGrav contributors"]
 license = "MIT OR Apache-2.0"
-description = "Every second Turbo pickup is an energy turbo instead: hold fire to boost on your shield, absorb for half of it back, pads refill instead of boosting."
+description = "Hold fire to boost using shield energy"
 repository = "https://github.com/OpenAntiGrav/mod-examples"
 titles = ["wipeout-pulse"]
 

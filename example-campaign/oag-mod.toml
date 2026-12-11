@@ -13,7 +13,7 @@ name = "Example campaign"
 version = "1.0.0"
 authors = ["The OpenAntiGrav contributors"]
 license = "MIT OR Apache-2.0"
-description = "A small campaign on the disc's own circuits: hidden cells, a preset craft, a tournament, per-rung medals and a head-to-head against a written-out pilot."
+description = "A small example campaign"
 repository = "https://github.com/OpenAntiGrav/mod-examples"
 # Pulse only: both its tracks borrow Pulse 03_Track's art.
 titles = ["wipeout-pulse"]

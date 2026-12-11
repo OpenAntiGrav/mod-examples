@@ -15,7 +15,7 @@ name = "Wall Penalty"
 version = "1.0.0"
 authors = ["The OpenAntiGrav contributors"]
 license = "MIT OR Apache-2.0"
-description = "Touch a wall and your engine is cursed: a quarter of its thrust for a second and a half."
+description = "Hitting a wall cuts your thrust"
 repository = "https://github.com/OpenAntiGrav/mod-examples"
 titles = ["wipeout-pulse"]
 
