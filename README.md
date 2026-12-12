@@ -57,6 +57,12 @@ road, craft and HUD are Pulse's own, drawn from the player's disc at race time.
 
 Gusts shows nothing of its own: it draws no HUD or effect, and the headwind is only a loss of speed.
 
+Three more have no frame here: Wall Penalty's only visible part is a faint puff of dark smoke at the
+nozzle, which looks the same as the game without the mod, so its effect is the thrust loss alone;
+Window's view of the far road is not yet seen in a captured frame (the mod's fallback ripple
+shows in its place); Energy Turbo's pickup, a red backdrop with its own icon, appears only after a
+weapon pad hands out its Turbo, and no frame of it has been captured.
+
 The tracks are for Wipeout Pulse only: their art borrows Pulse's textures by name. To
 play them in an installed game, copy both folders into a mods directory. The
 campaign needs `oag.hillside` installed beside it.
