@@ -255,11 +255,22 @@ tick (a `view` pick that differs) draws from a copy of the stream and leaves it 
 Under `oag_ext::test::Race`, `with_seed(n)` seeds a stand-in stream: a test's numbers are its
 own, not the host's. `gusts/` is the example.
 
+## Log lines: `oag_ext::log`
+
+`log::debug("text")`, `log::warn(..)` or `log::log(Level::Trace, ..)` writes one line under
+your mod id: `mod <id>: <text>` in the engine's log. The call has **no result**, so you cannot
+see whether it was emitted, and the race plays the same either way. The host emits only in a
+debug build or with `OAG_MOD_LOG=1`; it keeps 8 lines a tick, 256 bytes a line and 256 lines a
+race, and says once at `warn` when it dropped some. `Info` is written at `debug` (a mod never
+adds an `info` line). Lines are not state: do not format numbers to feed back to yourself.
+A faulting tick's lines still arrive. Under `oag_ext::test::Race`, `oag_ext::test::take_logged()`
+returns `(level, text)` pairs (1 error ... 5 trace). `gusts/` logs a line when a gust starts.
+
 ## Hard rules (the host enforces them)
 
-- **Core wasm only.** Imports: only the `oag` namespace, and it offers one, `rng_next` (the
-  SDK's `random()` and helpers, below). No WASI, threads, atomics. A module importing anything
-  else, or `rng_next` with another signature, is refused at load, naming the import.
+- **Core wasm only.** Imports: only the `oag` namespace, and it offers two, `rng_next` (the
+  SDK's `random()` and helpers, below) and `log` (`oag_ext::log`, below). No WASI, threads, atomics. A module importing anything
+  else, or either with another signature, is refused at load, naming the import.
 - **One call per tick, fresh instance.** Nothing in module memory survives. State lives in
   the host-owned blob (`state_bytes`), which the host hashes, snapshots and rolls back.
 - **Events are one tick late**; commands act on the tick being called.

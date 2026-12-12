@@ -10,7 +10,7 @@
 //! the low values.
 #![cfg_attr(not(test), no_std)]
 
-use oag_ext::{Extension, Observation, Reply, Slot, chance, random_below};
+use oag_ext::{Extension, Observation, Reply, Slot, chance, log, random_below};
 
 /// Ticks between two rolls of a craft: 2 s at the engine's 60 Hz tick.
 const ROLL_EVERY: u16 = 120;
@@ -47,6 +47,9 @@ impl Extension for Gusts {
                 if chance(GUST_CHANCE) {
                     state.left[index] = GUST_TICKS;
                     state.percent[index] = (LEAST_PERCENT + random_below(PERCENT_STEPS)) as u8;
+                    // Seen only in a debug build (or with `OAG_MOD_LOG=1`); the call has no
+                    // result, so the race plays the same with or without it.
+                    log::debug("a gust started");
                 }
             }
             state.next_roll[index] -= 1;
@@ -80,7 +83,11 @@ mod tests {
 
     #[test]
     fn a_gust_takes_between_seventy_and_ninety_percent_for_a_second_and_the_seed_decides_it() {
+        let _ = oag_ext::test::take_logged();
         let run = gusts(3, 2_400);
+        let logged = oag_ext::test::take_logged();
+        assert!(!logged.is_empty());
+        assert!(logged.iter().all(|(level, text)| *level == 4 && text == "a gust started"));
         let windy: Vec<_> = run.iter().filter(|commands| !commands.is_empty()).collect();
         assert!(!windy.is_empty(), "in twenty rolls at one in four, some gust");
         for commands in &windy {
