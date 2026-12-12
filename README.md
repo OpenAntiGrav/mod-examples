@@ -26,6 +26,37 @@ Writing a mod, with an agent or by hand: [`.claude/skills/oag-mod-author/SKILL.m
 read from the player's disc at race time; the terrain, mountains, lake, gantry, grid and light
 are this repository's. `hillside/hillside.py` rebuilds the track in Blender.*
 
+### The mods running
+
+Each frame is the mod in the running game on Wipeout Pulse (PSP), with only that mod on. The
+road, craft and HUD are Pulse's own, drawn from the player's disc at race time.
+
+![Milestones: the cyan GO banner at the top of the HUD as the race starts](milestones/screenshot.png)
+
+*Milestones: the `GO` banner (cyan) a person's HUD shows for two seconds when the race starts.*
+
+![Rival cue: FALLING BACK across the middle of the HUD with the field around the craft](rival-cue/screenshot.png)
+
+*Rival cue: the line says whether the nearest craft is gaining or falling back (`FALLING BACK` here).*
+
+![Tether: a dotted beam from the craft toward the craft ahead](tether/screenshot.png)
+
+*Tether: the beam from your craft to the craft in its cone, drawn by the mod's own shader.*
+
+![Checkpoint Circuit: the checkpoint clock counting down in the HUD, a gate on the road ahead](checkpoint-circuit/screenshot.png)
+
+*Checkpoint Circuit: the mod's `CHECKPOINT` clock (seconds to the next gate) and the gate ahead.*
+
+![NIGHT RUN's cell screen with its platinum target above gold and silver](example-campaign/screenshot.png)
+
+*Example campaign: NIGHT RUN's cell screen, its own platinum tier drawn first among the targets.*
+
+![Grid Order's settings page with the LATER LEGS BY row](grid-order/screenshot.png)
+
+*Grid Order: the one setting the mod adds, on the MODS page's SETTINGS row. Its effect (a Tournament's later legs gridded by the standing) has no frame of its own.*
+
+Gusts shows nothing of its own: it draws no HUD or effect, and the headwind is only a loss of speed.
+
 The tracks are for Wipeout Pulse only: their art borrows Pulse's textures by name. To
 play them in an installed game, copy both folders into a mods directory. The
 campaign needs `oag.hillside` installed beside it.
