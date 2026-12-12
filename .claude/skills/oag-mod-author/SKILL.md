@@ -7,7 +7,7 @@ description: Write, change or debug an OpenAntiGrav mod - an oag-mod.toml, a Web
 
 This is a guide, not the spec. The engine repository owns the truth (paths at the
 end); when this file and the engine disagree, the engine wins and this file is stale.
-State checked against engine branch `wasm-extensions`, ABI 1 revision 6, 2026-11-15.
+State checked against engine branch `wasm-extensions`, ABI 1 revision 7, 2026-12-12.
 
 ## Layout of this repository
 
@@ -145,7 +145,13 @@ Rust, `no_std`, no `alloc`, no `unsafe`. Implement `Extension`, declare the stat
 - `Event`: `WallContact`, `PickupFire`, `PickupAbsorbed`, `SpeedPad{pad}`, `WeaponPad{pad}`,
   `TriggerEnter{trigger}`, `TriggerExit{trigger}`, `Hit{amount, weapon}`, `Mod{slot, from, channel, value}`,
   `TransitEnd{slot}` (on the exit tick's own call), `Clearance{slot, fits, ahead}` (the answer to last
-  call's `probe_clearance`). At most 32 per call; the `Mod` events come first.
+  call's `probe_clearance`). The lifecycle events, each with the craft's `slot`: `RaceStart` (the call of
+  the tick that releases the thrust, one per craft), `LapComplete{lap}` (the lap just completed, 1 for the
+  first), `Finish{place}` (once per craft), `Destroyed` (the explosion began, once per destruction) and
+  `PutBack` (a rescue, a reset zone or the Eliminator's return; a `transit` ends in `TransitEnd`). All but
+  `RaceStart` arrive in the first call after the race decided them, so the tick is the engine's own and a
+  replay or rollback delivers them on the same ticks; `examples/milestones` shows each. At most 32 per
+  call; the `Mod` events come first.
 - `Reply`: one method per command, `Result<(), Refused>`. `Refused` is `Full` (96 commands),
   `Repeated` (a second per-craft thrust, shield, pad, route, transit, scale-speed or probe command), `Range`, `HudItems`
   (more than 32 text/icon items per craft per tick), `Pool` (the reply's string pool is full: a name sent twice in a tick is stored once), `Pickup`,
@@ -283,7 +289,7 @@ own, not the host's. `gusts/` is the example.
 - **Event caps.** A tick delivers at most 16 `mod` events from modules and 8 from the track's
   triggers, each class apart; past a cap the later in sorted order (channel, slot, sender,
   value) are dropped, counted and logged by the host, never a fault.
-- **Layout revision.** `oag_abi()` returns `(1 << 8) | REVISION` (6 now; ABI 1 is edited in place before release, so rebuild every module against the engine you run: the event record is 16 bytes now). A module built for
+- **Layout revision.** `oag_abi()` returns `(1 << 8) | REVISION` (7 now; ABI 1 is edited in place before release, so rebuild every module against the engine you run: the event record is 16 bytes now). A module built for
   another revision is refused by name: rebuild against the engine you run.
 - A pickup of the mod's own (`Pickup::Ours`): every mod that declares a `[pickup]` has a kind of its
   own (up to 32 a race, in mod id order; the engine runs at most 4 simulation mods), so two mods

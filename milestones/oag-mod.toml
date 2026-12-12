@@ -1,0 +1,29 @@
+# Milestones: a banner on a person's HUD when the race goes, a lap is completed, the craft
+# finishes, is destroyed or is put back on the circuit. The example of the lifecycle events
+# (`Event::RaceStart`, `LapComplete`, `Finish`, `Destroyed`, `PutBack`): each reaches the
+# module at the first call after the race decided it, so a replay and a rollback show the same
+# banner on the same tick. Logic is in guest/src/lib.rs; ext/milestones.wasm is
+# `guest/build.sh`'s output, committed.
+
+toml-schema = { location = "https://openantigrav.pages.dev/mods/schemas/v1/mod.tosd", version = "1.0.0" }
+
+[mod]
+id = "oag.milestones"
+name = "Milestones"
+version = "1.0.0"
+authors = ["The OpenAntiGrav contributors"]
+license = "MIT OR Apache-2.0"
+description = "A banner for the start, each lap, the finish, a wreck and a rescue"
+repository = "https://github.com/OpenAntiGrav/mod-examples"
+titles = ["wipeout-pulse", "wipeout-pure", "wipeout-hd", "wipeout-omega-collection", "wipeout-2048"]
+default-enabled = false
+
+[extension]
+simulation = true
+api = 1
+memory_pages = 2
+# 8 grid slots of the guest's `Banners`; the state's length is the guest's, which the module
+# exports.
+
+[extension.rules]
+module = "ext/milestones.wasm"
