@@ -7,7 +7,7 @@ description: Write, change or debug an OpenAntiGrav mod - an oag-mod.toml, a Web
 
 This is a guide, not the spec. The engine repository owns the truth (paths at the
 end); when this file and the engine disagree, the engine wins and this file is stale.
-State checked against engine branch `wasm-extensions`, ABI 1 revision 7, 2026-12-12.
+State checked against engine branch `wasm-extensions`, ABI 1 revision 8, 2026-12-12.
 
 ## Layout of this repository
 
@@ -141,7 +141,11 @@ Rust, `no_std`, no `alloc`, no `unsafe`. Implement `Extension`, declare the stat
   craft sits in this craft's own frame: `ahead()`, `across()`, `above()` in world units quantised
   to 2, and `in_cone(range, spread)`, ahead and within `spread` (a tangent: 0.3 is about 17
   degrees) of the forward axis; zero for itself, an empty slot or a slot past 7; `Race::with_aim`
-  sets it in the native harness).
+  sets it in the native harness), and `position()`, `forward()`, `up()`, `velocity()` (each `[f32; 3]`, world units, the
+  body as the simulation held it at the end of the tick before the call, bit-identical in a replay and a
+  rollback; zero for an empty slot; read-only; the length of `velocity()` is `speed()`; `Race::with_pose`
+  sets them in the native harness; `examples/rival-cue` reads them). A guest has no `sqrt`: compare
+  squared lengths and use dot products.
 - `Event`: `WallContact`, `PickupFire`, `PickupAbsorbed`, `SpeedPad{pad}`, `WeaponPad{pad}`,
   `TriggerEnter{trigger}`, `TriggerExit{trigger}`, `Hit{amount, weapon}`, `Mod{slot, from, channel, value}`,
   `TransitEnd{slot}` (on the exit tick's own call), `Clearance{slot, fits, ahead}` (the answer to last
@@ -289,7 +293,7 @@ own, not the host's. `gusts/` is the example.
 - **Event caps.** A tick delivers at most 16 `mod` events from modules and 8 from the track's
   triggers, each class apart; past a cap the later in sorted order (channel, slot, sender,
   value) are dropped, counted and logged by the host, never a fault.
-- **Layout revision.** `oag_abi()` returns `(1 << 8) | REVISION` (7 now; ABI 1 is edited in place before release, so rebuild every module against the engine you run: the event record is 16 bytes now). A module built for
+- **Layout revision.** `oag_abi()` returns `(1 << 8) | REVISION` (8 now; ABI 1 is edited in place before release, so rebuild every module against the engine you run: the event record is 16 bytes now). A module built for
   another revision is refused by name: rebuild against the engine you run.
 - A pickup of the mod's own (`Pickup::Ours`): every mod that declares a `[pickup]` has a kind of its
   own (up to 32 a race, in mod id order; the engine runs at most 4 simulation mods), so two mods

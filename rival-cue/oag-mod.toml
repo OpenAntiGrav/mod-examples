@@ -1,0 +1,26 @@
+# Rival cue: a line on a person's HUD saying whether the nearest craft is gaining on them or
+# falling back, read off the craft's world position, heading and velocity (`Craft::position`,
+# `forward`, `velocity`): the values the simulation holds at the end of the tick before the call,
+# identical in a replay and a rollback. Logic is in guest/src/lib.rs; ext/rival_cue.wasm is
+# `guest/build.sh`'s output, committed.
+
+toml-schema = { location = "https://openantigrav.pages.dev/mods/schemas/v1/mod.tosd", version = "1.0.0" }
+
+[mod]
+id = "oag.rival-cue"
+name = "Rival cue"
+version = "1.0.0"
+authors = ["The OpenAntiGrav contributors"]
+license = "MIT OR Apache-2.0"
+description = "Tells you whether the nearest craft is ahead or behind and whether the gap is closing"
+repository = "https://github.com/OpenAntiGrav/mod-examples"
+titles = ["wipeout-pulse", "wipeout-pure", "wipeout-hd", "wipeout-omega-collection", "wipeout-2048"]
+default-enabled = false
+
+[extension]
+simulation = true
+api = 1
+memory_pages = 2
+
+[extension.rules]
+module = "ext/rival_cue.wasm"
