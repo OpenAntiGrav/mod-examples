@@ -7,7 +7,7 @@ description: Write, change or debug an OpenAntiGrav mod - an oag-mod.toml, a Web
 
 This is a guide, not the spec. The engine repository owns the truth (paths at the
 end); when this file and the engine disagree, the engine wins and this file is stale.
-State checked against engine branch `wasm-extensions`, ABI 1 revision 8, 2026-12-12.
+State checked against engine branch `wasm-extensions`, ABI 1 revision 8, 2026-12-14.
 
 ## Layout of this repository
 
@@ -326,7 +326,7 @@ returns `(level, text)` pairs (1 error ... 5 trace). `gusts/` logs a line when a
 
 | Hashed (simulation; both sides must agree) | Output (drawn or heard, never hashed) |
 | --- | --- |
-| `emit` (the queue it feeds), `scale_thrust` (0 to 2), `shield_delta`, `give_pickup`, `clear_pickup`, `pickup_roll`, `scale_pad` (0 to 2, race-wide), `scale_slot_pads` (0 to 2), `give_shield`, `hold_shield`, `clear_shield`, `prefer_route`, `transit`, `scale_speed`, `probe_clearance` (its pending answer); the state blob; the fault flag and tick | `play_cue`, `play_mod_sound`, `raise_warning`, `fire_effect` / `fire_mod_effect` (together at most 16 a tick), `pickup_look`, `hud_tint`, `hud_shake`, `hud_bar_extra`, `hud_text`, `hud_string`, `hud_icon`, `hud_mod_icon`, `set_weather`, `set_sun`, `grade_sky` |
+| `emit` (the queue it feeds), `scale_thrust` (0 to 2), `shield_delta`, `give_pickup`, `clear_pickup`, `pickup_roll`, `scale_pad` (0 to 2, race-wide), `scale_slot_pads` (0 to 2), `give_shield`, `hold_shield`, `clear_shield`, `prefer_route`, `transit`, `scale_speed`, `probe_clearance` (its pending answer), `blast_push`, `stun`; the state blob; the fault flag and tick | `play_cue`, `play_mod_sound`, `raise_warning`, `fire_effect` / `fire_mod_effect` (together at most 16 a tick), `fire_mod_effect_at` (at most 48 a tick), `pickup_look`, `hud_tint`, `hud_shake`, `hud_bar_extra`, `hud_text`, `hud_string`, `hud_icon`, `hud_mod_icon`, `set_weather`, `set_sun`, `grade_sky` |
 
 An output must not feed back into the state: a HUD that reads the simulation is fine, a
 rule that depends on what was drawn is not possible. HUD elements: `Speed`, `Thrust`,
@@ -389,6 +389,35 @@ fault (the SDK takes a `&Craft`).
   It **holds** until you send it again, until the fill through that shader stops (the first tick you send none), or until
   your module faults: send a constant once, and only what moves each tick; unset it is the header's default. One command
   a scalar: four scalars do not fit one 12-byte record.
+
+## A projectile of your own: `fire_mod_effect_at`, `blast_push`, `stun`
+
+The engine flies no mod projectile: you keep it in your state blob (position and velocity as
+`[f32; 3]`, owner, target, age; about 30 bytes a rocket, so 1024 bytes hold about 30) and move
+it each tick yourself, reading where crafts are with `Craft::position`/`velocity`/`up`. Your blob
+is hashed and rolled back, so the flight is the same on every machine and in a replay. No
+`sqrt`/`sin` in `core`: write a Newton square root and a short Taylor series (plain arithmetic
+is bit-identical in wasm). `tests/hailstorm/` in the engine repository is a whole homing weapon
+built this way.
+
+- **`reply.fire_mod_effect_at(&craft, "rocket", [x, y, z])`** (command 39): your `[effects]` entry
+  played once at a world point, as `fire_mod_effect` plays it at the nozzle; send it every tick
+  the projectile flies, and short-lived particles (`lifetime` of a few ticks to a second) are its
+  trail. `craft` is whose it is (the firer). The point travels in eighths of a unit, within
+  `MAX_POINT_COORD` (131071.875) either way (`Refused::Range` past it or not finite). At most
+  `MAX_POINT_EFFECTS_PER_TICK` (48) a tick (`Refused::Points`), a cap of its own. Output only.
+- **`reply.blast_push(&craft, from, radius, power)`** (command 40): a weapon blast's push on the
+  craft, as a Rocket's posts it: `(1 - d / radius) * power` away from `from`, `d` from the craft's
+  nose point, nothing past `radius`. The craft's step drains it this tick with the blast's own
+  0.5 s stun; a running Shield refuses it. `radius` in `[1/16, 4095.9]` (sixteenths of a unit),
+  `power` in `(0, 4096]`, and `from` within `radius` of the craft's position along each axis
+  (it travels as 127ths of the radius): `Refused::Range` otherwise. Several for one craft add.
+  For scale, a title's Rocket pushes about 20 over a 30-unit radius on a craft of mass 1.
+- **`reply.stun(&craft, seconds)`** (command 41): `seconds` (0 to `MAX_STUN_SECONDS`, 2) more of
+  the collision stun (no thrust, less grip); this tick's step spends a 60th of it. A running
+  Shield refuses it. One a craft a tick (`Refused::Repeated`): sum your hits first.
+- Damage is `shield_delta` (one a craft a tick, so sum it too). A craft not racing or in a
+  `transit` takes no push and no stun. Both are hashed (they move the craft).
 
 ## Shaders
 
@@ -746,7 +775,7 @@ default) or `scope = "view"`. **`sim`**: the pick reaches the simulation tick an
 identity (state hash and replay; in a LAN or player-hosted room the race takes the host's pick). **`view`** (a view quality, a
 tint): the simulation call always reads the row's `default`, only a second outputs-only call reads this
 device's pick, and it is no part of the identity. In that second call only the drawn commands
-(`fire_effect`, `fire_mod_effect`, `screen_fill`, `fov_offset`, `draw_beam`, `set_shader_param`,
+(`fire_effect`, `fire_mod_effect`, `fire_mod_effect_at`, `screen_fill`, `fov_offset`, `draw_beam`, `set_shader_param`,
 `portal_view`, `raise_warning`, the `hud_*` and `pickup_look` ones) count; everything else, the state you write and a
 trap included, is dropped, so a view pick cannot steer a command that acts on the race. Do not
 read a `view` row to decide anything the rules need. Docs: `hooks.md`, "Picks: sim and view". In `oag_ext::test::Race`
