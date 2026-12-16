@@ -67,14 +67,17 @@ turn a mode on: `oag.detonator-pulse` in `OpenAntiGrav/official-mods` is the wor
 **Network races** (engine ADR-0103): a mod with fallback entries, `[weapon-stats]`, `[ai-aim]`, a track, a
 campaign or a simulation module is a **race mod** unless `[mod] network-races = false` (absent:
 true; then no LAN or online race lists or mounts it). A LAN or player-hosted room lists the race
-mods its host has on by **content hash** (SHA-256 over the modules, `fallback/`, `tracks/`,
-`campaigns/`, `[weapon-stats]` and `[ai-aim]`; the id and version are only shown). A joiner needs each one
-installed, on or off, and the race mounts the host's set; a missing one is named. A server room
+mods its host has on, and a joiner needs each one **file for file** (engine ADR-0119): a SHA-256 over
+every file a package of the mod holds, the manifest included, so a folder, a `.zip` and an `.oagmod`
+of one release are the same mod and a changed string, icon or version is **another version**.
+`guest/`, `target/`, `node_modules/` and dot-files do not count (unless the manifest names a file
+there); other stray files (`Thumbs.db`) do, and so does a checkout that rewrites line endings.
+Installed on or off is enough, and the race mounts the host's set. A LAN host can send its copy to a
+joiner for that one race, held in memory only. A replay compares less: the modules, `fallback/`,
+`tracks/`, `campaigns/`, `[weapon-stats]` and `[ai-aim]`. A server room
 (`oag-server lobby --mods DIR`, engine ADR-0117) lists the race mods of its folder the same way,
 at their `default-enabled`, but **runs no mod code**: a mod with an `[extension]` is left out of
-it, so keep what a server should race in a data-only mod. So any change
-to those files makes it another mod, and an installed copy that differs cannot join. Rows,
-strings and effects are not part of the hash. A mod with a
+it, so keep what a server should race in a data-only mod. Bump `version` with every release. A mod with a
 module needs an engine built with the `extensions` feature; the web page and iOS have none, and
 list a mod that is only a module (no tracks, campaigns or fallback entries) dimmed, as unavailable. No module runs in an
 original campaign or a network race; a race running one is MODDED: it records its inputs and the replay header names the module by id, version and SHA-256 (a replay or a screenshot of the race is rebuilt only with that exact build of the module), and it sets no ghost.
