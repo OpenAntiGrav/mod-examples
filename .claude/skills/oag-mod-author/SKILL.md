@@ -69,7 +69,10 @@ campaign or a simulation module is a **race mod** unless `[mod] network-races = 
 true; then no LAN or online race lists or mounts it). A LAN or player-hosted room lists the race
 mods its host has on by **content hash** (SHA-256 over the modules, `fallback/`, `tracks/`,
 `campaigns/`, `[weapon-stats]` and `[ai-aim]`; the id and version are only shown). A joiner needs each one
-installed, on or off, and the race mounts the host's set; a missing one is named. So any change
+installed, on or off, and the race mounts the host's set; a missing one is named. A server room
+(`oag-server lobby --mods DIR`, engine ADR-0117) lists the race mods of its folder the same way,
+at their `default-enabled`, but **runs no mod code**: a mod with an `[extension]` is left out of
+it, so keep what a server should race in a data-only mod. So any change
 to those files makes it another mod, and an installed copy that differs cannot join. Rows,
 strings and effects are not part of the hash. A mod with a
 module needs an engine built with the `extensions` feature; the web page and iOS have none, and
