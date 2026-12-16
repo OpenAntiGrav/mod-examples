@@ -75,8 +75,9 @@ there); other stray files (`Thumbs.db`) do, and so does a checkout that rewrites
 Installed on or off is enough, and the race mounts the host's set. A LAN host can send its copy to a
 joiner for that one race, held in memory only. A replay compares less: the modules, `fallback/`,
 `tracks/`, `campaigns/`, `[weapon-stats]` and `[ai-aim]`. A server room
-(`oag-server lobby --mods DIR`, engine ADR-0117) lists the race mods of its folder the same way,
-at their `default-enabled`, but **runs no mod code**: a mod with an `[extension]` is left out of
+(`oag-server lobby --mods DIR`, engine ADR-0120) races the race mods its creator has on, each
+only when the server's folder holds the identical mod (`default-enabled` there does not matter),
+but **runs no mod code**: a mod with an `[extension]` is left out of
 it, so keep what a server should race in a data-only mod. Bump `version` with every release. A mod with a
 module needs an engine built with the `extensions` feature; the web page and iOS have none, and
 list a mod that is only a module (no tracks, campaigns or fallback entries) dimmed, as unavailable. No module runs in an
