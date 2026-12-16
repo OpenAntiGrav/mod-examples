@@ -33,7 +33,7 @@ disc the mod draws from: it loads without one and the MODS page says which is mi
 on the MODS page, stored as `[mods] enabled = [id]` in the settings file),
 `network-races` (bool, default `true`; `false` keeps the mod's `fallback/` entries and
 `[weapon-stats]` and `[ai-aim]` out of LAN and online races, which then never list the mod, see below).
-No licence still loads but is flagged. Check one with `just mods-check <path>`
+No licence still loads but is flagged. A LAN host sends a race mod to a joiner who lacks it only under an SPDX `license` that lets a copy be handed on (MIT, Apache-2.0, BSD, Zlib, CC...; not GPL, MPL, a `license-file` or none); it packs the folder without `guest/`, `target/`, `node_modules/` and dot-files (a file the manifest names always travels), and refuses a folder holding a symlink (engine ADR-0118). Check one with `just mods-check <path>`
 (engine checkout); `just mods-list` shows what the search finds.
 
 | Table | Purpose |
