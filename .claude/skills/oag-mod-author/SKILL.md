@@ -81,7 +81,7 @@ but **runs no mod code**: a mod with an `[extension]` is left out of
 it, so keep what a server should race in a data-only mod. Bump `version` with every release. A mod with a
 module needs an engine built with the `extensions` feature; the web page and iOS have none, and
 list a mod that is only a module (no tracks, campaigns or fallback entries) dimmed, as unavailable. No module runs in an
-original campaign or a network race; a race running one is MODDED: it records its inputs and the replay header names the module by id, version and SHA-256 (a replay or a screenshot of the race is rebuilt only with that exact build of the module), and it sets no ghost.
+original campaign or an online race; a **LAN race runs the host's modules on every machine** (engine ADR-0121), the host's `sim` picks included, and replays up to 30 ticks whenever a guess was wrong. So keep every bit of state in the state blob: guest memory and globals are new each tick, and a module that counts on them plays wrong everywhere. Do not recurse deeply (a stack overflow can come at another depth on another processor), and keep the `.wasm` under 1 MiB (a larger one is refused unread). A race running one is MODDED: it records its inputs and the replay header names the module by id, version and SHA-256 (a replay or a screenshot of the race is rebuilt only with that exact build of the module), and it sets no ghost.
 
 ## A custom campaign, `campaigns/<id>.toml`
 
