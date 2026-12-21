@@ -221,7 +221,7 @@ anything of the mod is loaded for that race; `false` means the mod does not exis
 no `tick`, no state, no pickup, no HUD, sound, effect or shader of its own, and the race is not
 marked modded on its account. `RaceInfo` has `title` (`title!("wipeout-hd")`), `class`
 (`channel_key("venom")`, 0 for none), `mode` (`RaceMode::{TimeTrial, SpeedLap, Zone, SingleRace,
-Eliminator, Tournament, Head2Head, Detonator}`), `weapons`, `campaign`, `people`, `crafts` and
+Eliminator, Tournament, Head2Head, Detonator, ZoneBattle}`), `weapons`, `campaign`, `people`, `crafts` and
 `options` (your `sim` picks). Decide from those alone: it sees no state, craft or track. A
 trap, an exhausted fuel budget or an answer other than run or skip leaves the mod out of the
 race by name. Slipstream: `race.weapons && matches!(race.mode, RaceMode::SingleRace |
