@@ -723,13 +723,15 @@ untagged rendering mesh is art. Export writes `name.track.toml` plus `name.glb`.
   string or array) on a pad Empty, a trigger Empty, a spline object or the scene; the module
   reads it with `prop!("<name>")`. Caps: 256 entities, 64 triggers, 1,024 properties.
 - **Pads per race mode:** a weapon pad belongs to a set (the glb's `_OAG_PAD_SET`: offensive,
-  defensive, `+4` for elimination; the add-on does not write it yet), and the manifest may say what
-  each mode arms: `[pads.eliminator]` with `weapon_sets = 12` (bits: 0 offensive, 1 defensive, 2 and
+  defensive, `+4` for elimination; in Blender the weapon pad Empty's *Pad set*), and the manifest may
+  say what each mode arms (the add-on's *Pads per race mode* panel): `[pads.eliminator]` with `weapon_sets = 12` (bits: 0 offensive, 1 defensive, 2 and
   3 their elimination twins) and/or `speed = false`. Modes: `time_trial`, `speed_lap`, `zone`,
-  `single_race`, `eliminator`, `head_to_head`, `detonator`, `tournament` (else `single_race`'s).
+  `single_race`, `eliminator`, `head_to_head`, `detonator`, `zone_battle`, `tournament` (else `single_race`'s).
   A pad of no set is always armed. A campaign event's own values win. A track with any `[pads]`
   table keeps its speed pads unless a `speed = false` says otherwise. A pad plate mesh names its
-  pad with `oag_pad_index` so it hides with it. A module's `weapon_pad(i)` counts the armed pads
+  pad with `oag_pad_index` so it hides with it: *Place Pad Plates* links each plate to its pad, and a
+  plate of your own needs *Shows pad* set. Read the export's warnings (a deleted pad, an empty set).
+  A module's `weapon_pad(i)` counts the armed pads
   only. Details: engine `docs/formats/track-file.md`, "Pads per race mode".
 - **A fork (a pit lane, a shortcut):** more than one spline path joined by the scene's
   `oag_junctions` (JSON), as baked point-mesh splines with `oag_entry`/`oag_exit` (a Curve
