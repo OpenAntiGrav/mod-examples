@@ -713,7 +713,7 @@ untagged rendering mesh is art. Export writes `name.track.toml` plus `name.glb`.
   what to draw (`draw = "image" | "text" | "label" | "corners" | "dots" | "clip" | "fill" | "meter" | "bars"`; `fill` is a solid
   rectangle from `at`, `size` and `colour`; `meter` is 2048's row of seven triangles filling with the load;
   `bars` is Pure's activity bars, with `heights`, `gap` and `after`; an element's `fade = [from, to]` fades it in
-  over those frames; a layout may set `race_only`, `ground` and `fade_out`; `colour = "@Name"` is the front end's
+  over those frames; a layout may set `race_only`, `ground`, `fade_out` and `keep_shape` (only the ground grows over a window of another shape); `colour = "@Name"` is the front end's
   `FEGlobals` colour `Name`) in a `grid`
   of its own pixels, with `asset` and `source` role names the title resolves; an element it cannot
   resolve is skipped and named in the load report. An element's optional `edge = "top"` or
