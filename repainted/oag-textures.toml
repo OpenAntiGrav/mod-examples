@@ -1,0 +1,20 @@
+# Each line names a picture as the disc does. `oag-unpack textures <disc> <folder>` lists every
+# name with a small picture; `oag-unpack textures <disc> --check <this folder>` checks them.
+
+toml-schema = { location = "https://openantigrav.pages.dev/mods/schemas/v1/textures.tosd", version = "1.0.0" }
+
+[wipeout-pulse]
+"data/fe/images/pulse_logo" = "art/logo.png"
+"data/ships/assegai/textures/texture1" = "art/square.png"
+"data/ships/assegai/textures/texture2" = "art/square.png"
+"data/ships/assegai/textures/texture3" = "art/square.png"
+"data/ships/assegai/textures/texture4" = "art/square.png"
+"data/environments/01_track/textures/wes_feisar_banner_a" = "art/banner.png"
+"data/environments/01_track/textures/wes_feisar_banner_b" = "art/banner.png"
+"data/environments/01_track/textures/wes_egx_banner_a" = "art/banner.png"
+"data/environments/01_track/textures/wes_egx_banner_b" = "art/banner.png"
+
+[wipeout-hd]
+"data/ships/assegai/livery1/assegai_tp_1024" = "art/square.png"
+"data/environments/talons_junction/textures/adverts/ad_feisar" = "art/square.png"
+"data/environments/talons_junction/textures/adverts/feisar_square01" = "art/square.png"

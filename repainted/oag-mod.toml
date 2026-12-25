@@ -1,0 +1,16 @@
+# Repainted: the example of a texture file (`oag-textures.toml`). No module and no code: pictures
+# drawn by `draw.py`, in place of a few of the game's. OpenAntiGrav's docs/tools/mods.md,
+# "A texture file". Off until turned on.
+
+toml-schema = { location = "https://openantigrav.pages.dev/mods/schemas/v1/mod.tosd", version = "1.0.0" }
+
+[mod]
+id = "oag.repainted"
+name = "Repainted"
+version = "1.0.0"
+authors = ["The OpenAntiGrav contributors"]
+license = "MIT OR Apache-2.0"
+description = "A few pictures of our own on the track"
+repository = "https://github.com/OpenAntiGrav/mod-examples"
+titles = ["wipeout-pulse", "wipeout-hd"]
+default-enabled = false

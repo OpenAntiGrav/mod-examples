@@ -640,6 +640,26 @@ the picture's own size (a PNG or a PPSSPP `.zim`; a font picture must be a whole
 atlas, the same on both axes, at most 8192 a side). While it is on it also draws the front end's
 faces, art and 3D models (the Ship Select craft); on Pure the faces and art stay the disc's. Engine `docs/tools/mods.md`, "Texture packs".
 
+## A texture file: `oag-textures.toml`
+
+Replaces a game's pictures by the disc's own names, on every title, with no emulator. One table per
+title beside `oag-mod.toml`; example: `repainted/`.
+
+```toml
+toml-schema = { location = "https://openantigrav.pages.dev/mods/schemas/v1/textures.tosd", version = "1.0.0" }
+
+[wipeout-pulse]
+"data/fe/images/pulse_logo" = "art/logo.png"
+```
+
+- Never guess a name: `oag-unpack textures <disc> <folder>` lists every picture of the player's disc
+  with a thumbnail and the line to copy. Its output is game art: never commit it or copy it into a mod.
+- Verify: `oag-unpack textures <disc> --check <mod>` fails on lines that do nothing on that disc and
+  on PNGs the game refuses. Run it for every title the file has a table for.
+- A PNG keeps the disc picture's shape, at most 4096 a side and 16 MiB. A mod ships only art of its
+  author's own; a repaint traced from the disc's picture is still the disc's.
+- Full rules: engine `docs/tools/mods.md`, "A texture file".
+
 ## Particle effects
 
 `fx/<name>.toml` with `toml-schema = { location = ".../v1/effect.tosd", version = "1.0.0" }`,

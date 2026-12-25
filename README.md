@@ -6,6 +6,7 @@ game run from a checkout (`just play`) offers them, and its tests read them.
 
 | Mod | What it shows |
 | --- | --- |
+| [`repainted/`](repainted/) (`oag.repainted`) | Repainted, the example of a **texture file** (`oag-textures.toml`): the Assegai's paint and a few banners of Pulse and HD, named as the disc names them, replaced by pictures `repainted/draw.py` draws. No module and no code. Off until turned on. |
 | [`hillside/`](hillside/) (`oag.hillside`) | A track-only mod: one track of OpenAntiGrav's own format, with art. Raced from RACE REMIX's CUSTOM title, or from another mod's campaign. It also carries a WebAssembly **track module**, `hillside/ext/hillside_rain.wasm` (Rust source in `hillside/guest/`, `guest/build.sh`): the first craft of any kind to enter its final lap turns on Pulse's own rain, fades the sun's lens flare and greys the sky over 3 s. Runs only on this track, and only in a game built with the `extensions` feature; without it the track races dry. |
 | [`example-campaign/`](example-campaign/) (`oag.example-campaign`) | NIGHT RUN, a custom campaign: disc circuits, a pilot of its own, a track it bundles (`tracks/practice-octagon.track.toml`) and Hillside out of `oag.hillside`. |
 | [`grid-order/`](grid-order/) (`oag.grid-order`) | Grid Order, the example of `[tournament] grid`: no module and no code. A Tournament's second and later legs grid by the overall standing or by the previous leg's finishing order, picked on the mod's settings page, with your craft placed among the others instead of last. Off until turned on. |
