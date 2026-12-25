@@ -713,8 +713,11 @@ untagged rendering mesh is art. Export writes `name.track.toml` plus `name.glb`.
   `feature_image` (a PNG, drawn at the layout's `feature-image` box: 896x480 on HD),
   `feature_title`, `feature_heading`, `feature_text`. Naming any feature key makes the track the
   feature (a key left out draws blank, the title's random feature is not run). A layout names
-  what to draw (`draw = "image" | "text" | "label" | "corners" | "dots" | "clip" | "fill" | "meter"`; `fill` is a solid
-  rectangle from `at`, `size` and `colour`; `meter` is 2048's row of seven triangles filling with the load) in a `grid`
+  what to draw (`draw = "image" | "text" | "label" | "corners" | "dots" | "clip" | "fill" | "meter" | "bars"`; `fill` is a solid
+  rectangle from `at`, `size` and `colour`; `meter` is 2048's row of seven triangles filling with the load;
+  `bars` is Pure's activity bars, with `heights`, `gap` and `after`; an element's `fade = [from, to]` fades it in
+  over those frames; a layout may set `race_only`, `ground`, `fade_out` and `keep_shape` (only the ground grows over a window of another shape); `colour = "@Name"` is the front end's
+  `FEGlobals` colour `Name`) in a `grid`
   of its own pixels, with `asset` and `source` role names the title resolves; an element it cannot
   resolve is skipped and named in the load report. An element's optional `edge = "top"` or
   `"bottom"` holds it to that window edge on a surface taller than the `grid` (title and footer
