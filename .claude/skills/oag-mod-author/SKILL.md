@@ -60,8 +60,11 @@ fallback), `menu.toml` (menu rows, closed set of existing pages and actions; a `
 `fallback/<title slug>/...`: asset files named by their path under that folder
 (`fallback/wipeout-pulse/Data/XML/Foo.xml` is Pulse's `Data\XML\Foo.xml`), answering only a
 name no disc or DLC holds (after the DLC, before the engine's own fallback; a player's
-`overrides/<title>/` still wins; the first mod in search order wins between mods; a title the
-manifest's `titles` leaves out is ignored). It cannot replace disc data. A mode that loads data
+`overrides/<title>/` still wins; the first mod in load order wins between mods; a title the
+manifest's `titles` leaves out is ignored). It cannot replace disc data. Load order is
+the search order (texture packs newest dated first) until the player moves a mod with the ORDER
+row of its MODS detail page; one order decides every conflict between mods, and a network race
+ignores it (id order). A mode that loads data
 of its own (Detonator) is offered on a title only where all of it resolves, so such a mod can
 turn a mode on: `oag.detonator-pulse` in `OpenAntiGrav/official-mods` is the worked example.
 **Network races** (engine ADR-0103): a mod with fallback entries, `[weapon-stats]`, `[ai-aim]`, a track, a
@@ -670,7 +673,7 @@ the rocket's are `rocket-flare` (rides the Rocket), `track-blast`, `craft-blast`
 naming the entry: an unknown trigger, key or platform, a `title` outside `titles`, a pressing the
 title lacks, an empty list, two claims on one trigger with the same title and platform. The most
 specific claim wins within a mod (title and platform, title, platform, neither); between mods the
-first in search order. A `texture` is a file of your mod (PNG or `.oagmask`) or a disc texture; a
+first in load order. A `texture` is a file of your mod (PNG or `.oagmask`) or a disc texture; a
 `shader` key and `axis` are not used. It changes only the picture: no LAN or replay identity, and the
 web page draws it. The MODS page shows EFFECTS under ADDS. A file that fails to load keeps the disc's
 effect and the load report names it (`mod <id>: effect <name> left out: ...`). Check what loaded with
