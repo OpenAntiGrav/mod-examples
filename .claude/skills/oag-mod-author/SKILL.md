@@ -759,6 +759,9 @@ untagged rendering mesh is art. Export writes `name.track.toml` plus `name.glb`.
   plate of your own needs *Shows pad* set. Read the export's warnings (a deleted pad, an empty set).
   A module's `weapon_pad(i)` counts the armed pads
   only. Details: engine `docs/formats/track-file.md`, "Pads per race mode".
+- **A long jump:** `air_seconds` in the manifest's `[track]` (the add-on's *Seconds in the air*), 1 to
+  60, is how long a craft may stay in the air before it is put back. Left out, the game decides: 4 s,
+  or 8 s in 2048. Set it only when a clean jump on your track outlasts that.
 - **A fork (a pit lane, a shortcut):** more than one spline path joined by the scene's
   `oag_junctions` (JSON), as baked point-mesh splines with `oag_entry`/`oag_exit` (a Curve
   spline must be one closed loop). `checkpoint-circuit/checkpoint_circuit.py` builds one.
