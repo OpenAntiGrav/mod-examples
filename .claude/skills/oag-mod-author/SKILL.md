@@ -745,6 +745,14 @@ untagged rendering mesh is art. Export writes `name.track.toml` plus `name.glb`.
   `oag-game <disc> --loading-screen 0/1 --loading-step race --track-file x.track.toml --ticks 60 --screenshot out.png`.
   A whole title's screen is replaced the same way as any fallback file, by path:
   `overrides/wipeout-hd/Data/XML/LoadingScreen_HD.toml`, no `oag-mod.toml` key.
+- **Preview pictures for Pulse's track screen:** an optional `[preview]` table,
+  `pictures = ["one.png", "two.png"]` (PNG files inside the track's folder, never `..` or
+  absolute). A track whose `host` is `wipeout-pulse` is listed after the disc's circuits in Pulse's
+  Track Creation, its outline built from the spline; the pictures show in the hexagon
+  slideshow. Without the table the screen shows the outline alone. Make your own pictures
+  (a race screenshot of the track); never ship disc pictures. The add-on's *Preview pictures*
+  field keeps the names through import and export; an export does not copy the files. See engine
+  `docs/formats/track-file.md`.
 - **Properties for a module:** a custom property `mod_<name>` (number or bool, never a
   string or array) on a pad Empty, a trigger Empty, a spline object or the scene; the module
   reads it with `prop!("<name>")`. Caps: 256 entities, 64 triggers, 1,024 properties.
