@@ -18,6 +18,7 @@ One folder per mod, each with `oag-mod.toml` at its root. Examples to copy:
 | `wall-penalty/` | rules module | smallest complete guest: one event, one command, one effect |
 | `energy-turbo/` | rules module | a pickup of its own, HUD outputs, strings, effects, state in a blob |
 | `hillside/` | track + track module | a track in Blender (`hillside.py`) and a module bound to that track |
+| `moving-parts/` | track | floors and walls that move: a sliding floor, a lift, a gate |
 | `example-campaign/` | campaign | a campaign, a pilot, a bundled track, another mod's track |
 
 ## The manifest, `oag-mod.toml`
@@ -577,7 +578,8 @@ file's `[channels] publishes` must name it. **A glTF art animation with `oag_on 
 (Blender panel: **Start on**; objects sharing an `oag_anim` name must agree) holds its first
 key until the channel fires, then plays from there. An optional `oag_on_value = <number>` (panel:
 **Start on value**) starts it only on an event carrying exactly that value; absent starts on any.
-That is visual only: collision never moves. There is no per-viewer filter (pulse only for the
+An animation that also moves a floor or a wall moves the collision with it ("Collision that moves"
+below). There is no per-viewer filter (pulse only for the
 viewing player's craft): the scene is shared across split-screen views, so it would need per-view
 animation state.
 `checkpoint-circuit/` publishes `oag.checkpoint-circuit/checkpoint` (the gate's number) and is the
@@ -773,6 +775,17 @@ untagged rendering mesh is art. Export writes `name.track.toml` plus `name.glb`.
 - **A fork (a pit lane, a shortcut):** more than one spline path joined by the scene's
   `oag_junctions` (JSON), as baked point-mesh splines with `oag_entry`/`oag_exit` (a Curve
   spline must be one closed loop). `checkpoint-circuit/checkpoint_circuit.py` builds one.
+- **Collision that moves:** keyframe a floor or wall object (location, rotation) and parent its
+  picture to it: one animation moves both, named after the keyframed object, whose *Motion*, *Start
+  on* and *Start on value* count for both. Only ordinary floors and walls: a mag floor, reset
+  surface, pad, trigger, the start or the line is refused by name, as is any point over 120 units a
+  second, a loop that ends where it did not begin, `STEP` keys or an animated size. Per floor,
+  *Takes craft along* (`oag_carries`, default on); per track, *Caught by a moving part*
+  (`[track] trapped = "put_back"`, the default, or `"destroyed"`). While an `oag_on` animation runs
+  another start is ignored; one that ends elsewhere than it began plays once. Slow a lift down at
+  the top (at 30 units a second a dead stop throws a craft 10 units up), hang a wall on its open
+  side so nobody gets under it, and have the line drivable at time zero. The parts stand at their
+  start in a race for now: the engine does not move them there yet. Example: `moving-parts/`.
 - **Triggers:** an Empty `oag/triggers/<name>` with Box min/max; **Make trigger from mesh**
   makes one from each selected mesh's bounds. The module hears `TriggerEnter`/`TriggerExit`.
 - **Effect preview and export:** **Preview effect** loads an effect TOML onto the active
@@ -781,7 +794,7 @@ untagged rendering mesh is art. Export writes `name.track.toml` plus `name.glb`.
   material's image with **Make Host Texture** (`oag_host_entry`, `oag_host_name`) or set the
   **Sky** form. Nothing from the disc is exported; the game reads it from the player's disc at race time.
   A host-borrowing track is for that title only (`titles` in the manifest too).
-- Headless proof: `scripts/blender/roundtrip.py` (`loop`, `props`, `channels`, `effect`) in the engine.
+- Headless proof: `scripts/blender/roundtrip.py` (`loop`, `props`, `channels`, `effect`, `moving`) in the engine.
   `hillside/hillside.py` rebuilds Hillside in Blender, `checkpoint-circuit/checkpoint_circuit.py`
   Checkpoint Circuit (a forked spline, triggers made from meshes).
 
