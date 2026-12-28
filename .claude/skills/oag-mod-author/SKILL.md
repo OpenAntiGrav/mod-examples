@@ -18,6 +18,7 @@ One folder per mod, each with `oag-mod.toml` at its root. Examples to copy:
 | `wall-penalty/` | rules module | smallest complete guest: one event, one command, one effect |
 | `energy-turbo/` | rules module | a pickup of its own, HUD outputs, strings, effects, state in a blob |
 | `hillside/` | track + track module | a track in Blender (`hillside.py`) and a module bound to that track |
+| `hologram/` | track + shader | a wall and a sign drawn through the mod's shader (`oag_shader`), no module |
 | `example-campaign/` | campaign | a campaign, a pilot, a bundled track, another mod's track |
 
 ## The manifest, `oag-mod.toml`
@@ -459,7 +460,13 @@ fn mod_fragment(input: ModInput) -> vec4<f32> {
 - Also: `camera_cut()` (this tick cut the camera, below), `engine_texture(uv)`, `engine_texture_bound()`, `engine_uv(world)`: the view `portal_view` asks the engine for
   (below), gamma-authored and opaque; transparent black and unbound for a view without one, so **always draw a fallback**.
   `engine_uv` of a point behind the picture's camera is far outside it and `engine_texture` reads it as transparent black.
-- Drawn on: a particle (an emitter's `shader = "<name>"`, no `texture` beside it), a fill, a beam.
+- Drawn on: a particle (an emitter's `shader = "<name>"`, no `texture` beside it), a fill, a beam,
+  and a **track surface**: an art mesh with `oag_shader = "<name>"` (Blender object panel, *Shader*)
+  in a track file of the same mod. No module needed; the material is drawn first and stays when the
+  shader is missing, refused or the mod is off (one report line). `surface_texture(uv)` reads the
+  material's texture (white elsewhere), `input.uv` is the mesh's own, `input.colour` its vertex
+  colour. Scalars are the header's defaults; no `engine_texture`; not on moving meshes or pad
+  plates; no glow. The shader changes no state hash and does not make the mod MODDED.
 - `smoothstep(lo, hi, x)` keeps `lo < hi`: WGSL defines the reversed form, but Vulkan and Metal leave it undefined.
   A falling edge is `1.0 - smoothstep(lo, hi, x)`. Never `lo == hi`.
 - **No loop of any kind** (`for`, `while`, `loop`): one that never ended would hang the GPU, so all are refused. Write
