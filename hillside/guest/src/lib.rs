@@ -8,7 +8,7 @@
 //! race-wide outputs: the host holds the last tick's and the view half draws them, so
 //! the guest re-sends them every tick it wants them and never touches the simulation.
 //! The guest keeps nothing in its own memory between ticks: `started` and the ramp's
-//! tick count live in the 3-byte state blob the host owns, hashes and rolls back.
+//! tick count live in the 3-byte state blob the host owns and rolls back.
 #![cfg_attr(not(test), no_std)]
 
 use oag_ext::{Extension, Observation, Reply, WeatherKind};
