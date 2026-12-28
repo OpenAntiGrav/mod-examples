@@ -785,6 +785,20 @@ untagged rendering mesh is art. Export writes `name.track.toml` plus `name.glb`.
 - **A long jump:** `air_seconds` in the manifest's `[track]` (the add-on's *Seconds in the air*), 1 to
   60, is how long a craft may stay in the air before it is put back. Left out, the game decides: 4 s,
   or 8 s in 2048. Set it only when a clean jump on your track outlasts that.
+- **What the add-on has no control for yet:** surfaces that glow (`oag_glow`, 0 to 255), reflect
+  (`oag_shine`, a texture row), slide (`oag_scroll`, `[u, v]` texture widths a second) or are water
+  (`oag_water`, `true` or the units one wave tile spans, about 60 for a pool), as extras on the glb's
+  art node; and under `[art]` in the manifest `[[art.camera]]` (`eye`, `aim`: trackside cameras for
+  the finish and a wreck), `[art.screen]` (`mesh`: the art mesh that shows the running race),
+  `[[art.effect]]` (`name`, `position`, `up`, optional `bursts` and `light`: a particle effect of the
+  host title in the scenery) and `[[art.section]]` with `oag_section` on the meshes (what may be drawn
+  from where, for a circuit too heavy to draw whole). Write them with a script after the export: an
+  import and export in Blender drops them. All are optional and only change the picture.
+  **Bursts: at most one may begin in any second**, or the file is refused (flashing light hurts some
+  players). A screen mesh needs a texture that stands on its own: it shows where there is no live
+  picture. Check a visibility table by driving every route and by the trackside cameras; a missing
+  number is a hole in the scenery. Details: engine `docs/formats/track-file.md`, "Trackside cameras
+  and a screen" and the two sections after it.
 - **A fork (a pit lane, a shortcut):** more than one spline path joined by the scene's
   `oag_junctions` (JSON), as baked point-mesh splines with `oag_entry`/`oag_exit` (a Curve
   spline must be one closed loop). `checkpoint-circuit/checkpoint_circuit.py` builds one.
