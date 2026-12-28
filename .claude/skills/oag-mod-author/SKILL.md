@@ -18,6 +18,7 @@ One folder per mod, each with `oag-mod.toml` at its root. Examples to copy:
 | `wall-penalty/` | rules module | smallest complete guest: one event, one command, one effect |
 | `energy-turbo/` | rules module | a pickup of its own, HUD outputs, strings, effects, state in a blob |
 | `hillside/` | track + track module | a track in Blender (`hillside.py`) and a module bound to that track |
+| `hologram/` | track + shader | a wall and a sign drawn through the mod's shader (`oag_shader`), no module |
 | `moving-parts/` | track | floors and walls that move: a sliding floor, a lift, a gate |
 | `example-campaign/` | campaign | a campaign, a pilot, a bundled track, another mod's track |
 
@@ -39,9 +40,9 @@ No licence still loads but is flagged. A LAN host sends a race mod to a joiner w
 
 | Table | Purpose |
 | --- | --- |
-| `[extension]` | `simulation = true` (required with a module), `api = 1`, `memory_pages` (1 to 256, default 16; 2 holds the SDK with a 16 KiB stack), `state_bytes` (optional: leave it out and the module's own `oag_state_len`, which `export!` writes from the `blob!`, is the length; if you write one it must equal it; at most 1,024), `drives_ai_pickup` (bool, default `false`: the engine raises `pickup-fire` for an AI craft holding your pickup wherever it would fire a Turbo; `true` raises nothing for the AI and the module decides from the observation, then `clear_pickup`s) |
+| `[extension]` | `simulation` (required with a module: `true` for a module that may change the race; `false`, a track module's alone, for one that only changes the picture, see below), `api = 1`, `memory_pages` (1 to 256, default 16; 2 holds the SDK with a 16 KiB stack), `state_bytes` (optional: leave it out and the module's own `oag_state_len`, which `export!` writes from the `blob!`, is the length; if you write one it must equal it; at most 1,024), `drives_ai_pickup` (bool, default `false`: the engine raises `pickup-fire` for an AI craft holding your pickup wherever it would fire a Turbo; `true` raises nothing for the AI and the module decides from the observation, then `clear_pickup`s) |
 | `[extension.rules]` | `module = "ext/x.wasm"`: runs in every race the mod is on for, every craft, AI too |
-| `[extension.track]` | `module = ...` and `track = "tracks/x.track.toml"`: runs only in a race of that track file, never a disc circuit |
+| `[extension.track]` | `module = ...` and `track = "tracks/x.track.toml"`: runs only in a race of that track file, never a disc circuit. With `simulation = false` it is picture-only: the engine refuses any other command (below), and the race is not MODDED, keeps its ghost and is recorded without the module |
 | `[weapon-stats.<table>.<weapon>]` | Set attributes of the weapon tables of your `titles`, no code and none of the disc's file: `[weapon-stats.elimination.leachbeam]` then `damage = 0.2`. `<table>` is `race` (`WeaponStats_Race.xml`) or `elimination` (Eliminator's); `<weapon>` the lowercase names `[pickup]` uses (`rocket` ... `leachbeam`, `repulser`, `shield`); each key an attribute of that weapon's `<Stats>` in the file's own spelling (`active_time`, `slowShipFactor`, `time`; `rate` is rounds per second) and each value a number. Only attributes the engine decodes; an unknown table, weapon or attribute refuses the mod at load, naming it and listing what is known. It replaces what the disc authors and never adds: an attribute or weapon the table lacks is skipped (the load report says so). The first mod in search order wins an attribute. Applies to every race of that table, the original campaign included (medal targets unchanged), and, unless `network-races = false`, makes the mod one a LAN or player-hosted race lists, its values part of its content hash. Worked example: `oag.rebalance` in `OpenAntiGrav/official-mods` |
 | `[ai-aim.<weapon>]` | Set how the engine's own AI driver lines up a straight shot, no code: `[ai-aim.rocket]` then `pull = 0.5`. `<weapon>` is `rocket`, `plasma` or `cannon` (others refused by name); keys `pull` (0 to 1, how far the lean goes toward the rival; 0 is off), `min-range`, `max-range` (units), `lead` (0 to 1, share of the rival's drift predicted), `max-flight` (s), `lead-miss` (units), `patience` (s held waiting for a led shot), `lean-after` (s), `let-go` (s); each a finite number not below zero, a whole number allowed. They replace the defaults as the base every difficulty degrades from (Elite, the default, and Ace fly them as set; Skilled and Novice scale `pull`, `lead`, `patience` and `lead-miss`: a share of the first three, a wider `lead-miss`); the original's AI never reads them. First mod in search order wins a value. Like `[weapon-stats]`, a race mod: in its content hash, and applied in LAN and online races unless `network-races = false`. Engine doc: `docs/tools/mods.md`, "AI aim" |
 | `[tournament]` | `grid = "mod.<your id>.<key>"`: a setting of your own whose pick orders the grids of a Tournament's second and later legs, with no code. Give it a `choice` row (`values = ["overall standing", "previous leg"]`, a `default`) on your settings page. `overall standing` is total points so far, `previous leg` the finishing order of the leg before; both place the player's craft too (the title's own rule starts the player last). Any other value, or another mod's setting (refused at load), leaves the title's rule; the first mod in search order that is on wins. It changes only the single-player Tournament (campaign events), never a LAN or online race, and a replay keeps the grid itself. Worked example: `grid-order/` here |
@@ -86,6 +87,8 @@ it, so keep what a server should race in a data-only mod. Bump `version` with ev
 module needs an engine built with the `extensions` feature; the web page and iOS have none, and
 list a mod that is only a module (no tracks, campaigns or fallback entries) dimmed, as unavailable. No module runs in an
 original campaign or an online race; a **LAN race runs the host's modules on every machine** (engine ADR-0121), the host's `sim` picks included, and replays up to 30 ticks whenever a guess was wrong. So keep every bit of state in the state blob: guest memory and globals are new each tick, and a module that counts on them plays wrong everywhere. Do not recurse deeply (a stack overflow can come at another depth on another processor), and keep the `.wasm` under 1 MiB (a larger one is refused unread). A race running one is MODDED: it records its inputs and the replay header names the module by id, version and SHA-256 (a replay or a screenshot of the race is rebuilt only with that exact build of the module), and it sets no ghost.
+
+**Picture-only track modules** (`simulation = false`, `hillside/`). The engine holds the module to commands that only change what is seen: `fire-effect`, `fire-mod-effect` (also `-at`), `stop-mod-effect`, `screen-fill`, `fov-offset`, `draw-beam`, `set-shader-param`, `portal-view`, every `hud-*`, `raise-warning`, `pickup-look`, `set-weather`, `set-sun` and `grade-sky`. Any other command, sounds (`play-cue`, `play-mod-sound`) and `emit` included, faults the module and none of that tick's reply lands. Its manifest has no `[pickup]` or `drives_ai_pickup`. Its state blob is kept and rolled back but not hashed.
 
 ## A custom campaign, `campaigns/<id>.toml`
 
@@ -460,7 +463,19 @@ fn mod_fragment(input: ModInput) -> vec4<f32> {
 - Also: `camera_cut()` (this tick cut the camera, below), `engine_texture(uv)`, `engine_texture_bound()`, `engine_uv(world)`: the view `portal_view` asks the engine for
   (below), gamma-authored and opaque; transparent black and unbound for a view without one, so **always draw a fallback**.
   `engine_uv` of a point behind the picture's camera is far outside it and `engine_texture` reads it as transparent black.
-- Drawn on: a particle (an emitter's `shader = "<name>"`, no `texture` beside it), a fill, a beam.
+- Drawn on: a particle (an emitter's `shader = "<name>"`, no `texture` beside it), a fill, a beam,
+  and a **track surface**: an art mesh with `oag_shader = "<name>"` (Blender object panel, *Shader*)
+  in a track file of the same mod. No module needed; the material is drawn first and stays when the
+  shader is missing or refused (one report line); a mod switched off takes its tracks with it.
+  Keep such meshes unlit (`oag_lit` off): the shader gets no scene lighting. Opaque
+  and cut-out materials only (a cut-out's holes are kept); `alpha`, `additive` and `unblended`
+  materials are left out with a report line. `surface_texture(uv)` reads the
+  material's texture (white elsewhere), `input.uv` is the mesh's own, `input.colour` its vertex
+  colour. Scalars are the header's defaults; no `engine_texture`; not on moving meshes or pad
+  plates; no glow. The shader changes no state hash and does not make the mod MODDED. The player
+  can turn every mod shader off (GRAPHICS, `MOD SHADERS`), so a track must read without it: a surface
+  then shows its own material, a `screen-fill` through a shader draws nothing, a beam through one is
+  a flat ribbon, and an effect's `shader` emitters draw nothing.
 - `smoothstep(lo, hi, x)` keeps `lo < hi`: WGSL defines the reversed form, but Vulkan and Metal leave it undefined.
   A falling edge is `1.0 - smoothstep(lo, hi, x)`. Never `lo == hi`.
 - **No loop of any kind** (`for`, `while`, `loop`): one that never ended would hang the GPU, so all are refused. Write

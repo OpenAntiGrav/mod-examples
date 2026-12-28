@@ -21,8 +21,9 @@ titles = ["wipeout-pulse"]
 # its final lap, the host title's own rain starts, the sun and its lens flare fade out
 # and the sky greys, over 3 s. Runs only on this track file. Needs the game built with
 # the `extensions` feature; without it the track races dry, as it always did.
+# `simulation = false`: it only changes the picture, so the race is not MODDED.
 [extension]
-simulation = true
+simulation = false
 api = 1
 memory_pages = 2
 # The state's length is the guest's (one u8 flag and one u16 tick count), which the module exports.
