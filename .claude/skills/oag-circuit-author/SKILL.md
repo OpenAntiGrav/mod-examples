@@ -196,7 +196,8 @@ How it works:
 - `COLOR_0` is the baked light on the art. It does not set the light on the craft.
 - `[art.sun]` and `[art.ambient]` light the craft, on the same hosts, and give the sun
   its direction.
-- Particle effects (`[[art.effect]]`) may start at most one burst in any second. A file
+- Particle effects (`[[art.effect]]`) may start at most one burst in any second. All effects of
+  the file count together, and those with bursts share one `every`. A file
   that asks for more is refused. More than three flashes a second can hurt a player.
 
 ## In Blender
@@ -303,9 +304,10 @@ Run these on the finished files.
 ## Known gaps
 
 - The add-on has no banking and no width per point.
-- The add-on has no controls for `oag_glow`, `oag_shine`, `oag_water`, `oag_scroll`,
-  `oag_section`, cameras, screen, effects or sections. Write them by hand or by script.
-  **An import followed by an export drops them.**
+- The add-on's panel has no controls for `oag_glow`, `oag_shine`, `oag_water`, `oag_scroll`,
+  `oag_section`, cameras, screen, effects or sections: they are custom properties. Import and
+  export keep them. The table is in the engine's `docs/tools/blender.md`, "Cameras, a screen,
+  effects and sections".
 - `oag_culled` is stored but not applied to a track file's art in a race: both sides of
   a surface are drawn.
 - On a second spline path, a craft's light is read from the main path beside it.
