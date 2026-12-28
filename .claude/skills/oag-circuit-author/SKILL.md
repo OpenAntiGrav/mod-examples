@@ -301,6 +301,47 @@ Run these on the finished files.
 9. **Drive it yourself.** The autopilot shows that a line can be driven, not how it
    feels.
 
+## Track parts that move
+
+An animation can move collision: a lift, a gate, a sliding floor. The picture parented to the
+collider moves with it. Example: `moving-parts/`.
+
+**In Blender**
+
+1. Tag the mesh `floor` or `wall` and give it location or rotation keyframes.
+2. Parent its picture to it. The picture needs no settings of its own.
+3. On the object that has the keyframes, set *Motion* (`loop`, or `clamp` to hold the last key) and, for a trigger, *Start on*
+   and *Start on value*. Colliders under one keyframed object or Empty share its animation.
+4. Per floor: *Takes craft along* (`oag_carries`, default on). Off, it slides away under a craft; a
+   floor that rises lifts the craft either way.
+5. Per track: *Caught by a moving part* (`[track] trapped`): `"put_back"` (default) or `"destroyed"`.
+
+**In a race**
+
+- Without *Start on* a part runs from the race's first tick. With it, it starts one tick after a craft
+  enters a trigger that sends that channel, or after a module sends it.
+- A start is ignored while the part moves. Afterwards it plays again only if it ended where it began.
+- Every machine, a replay and a rewind have the parts at the same place.
+- A craft with no room left is put back on the road, clear of everything that moves (up to 5 shield), or
+  destroyed. In Time Trial and Speed Lap it is always put back and the lap counts.
+- A moving wall pushes, and costs shield by the speed of the hit.
+- Opponents slow down and wait at a shut gate. At a fork they take an open arm if it is sooner, up to
+  330 units before the split. At a gate only a trigger can open they count as stuck after 20 seconds.
+- Opponents do not ride a lift. A floor on their line that is away is a shut gate to them.
+
+**What is refused**, at the export and when the file is read, with the object's name:
+
+- moving a mag floor, reset surface, cage, pad, trigger, the start or the line;
+- any point faster than 120 units a second;
+- an animation longer than 120 seconds, by the last key of anything it moves, the picture too;
+- a loop that ends elsewhere than it began;
+- `STEP` keys, an animated size, two animations on one collider;
+- more than 64 moving colliders;
+- *Start on value* without *Start on*.
+
+**What gets a warning** in the loader report: a wall that starts shut across the line, waits for a
+trigger, and has none between the grid and itself. It does not see a module that sends the channel.
+
 ## Known gaps
 
 - The add-on has no banking and no width per point.
@@ -315,5 +356,3 @@ Run these on the finished files.
   with them as host is little tested.
 - With the autopilot, HD, Pure and Pulse PS2 hosts put the craft back once at tick 44.
   This is the engine, not your circuit.
-
-<!-- moving track parts: text goes in here once the engine has them -->
