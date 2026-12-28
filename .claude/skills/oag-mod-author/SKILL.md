@@ -799,8 +799,10 @@ untagged rendering mesh is art. Export writes `name.track.toml` plus `name.glb`.
   (`[track] trapped = "put_back"`, the default, or `"destroyed"`). While an `oag_on` animation runs
   another start is ignored; one that ends elsewhere than it began plays once. Slow a lift down at
   the top (at 30 units a second a dead stop throws a craft 10 units up), hang a wall on its open
-  side so nobody gets under it, and have the line drivable at time zero. The parts stand at their
-  start in a race for now: the engine does not move them there yet. Example: `moving-parts/`.
+  side so nobody gets under it, and have the line drivable at time zero. Opponents wait at a shut
+  gate, or take an open arm of a fork if they are still 330 units before it; put a gate's trigger
+  well before the gate, or they stand there for 20 seconds (the loader report warns). They do not
+  ride lifts: keep their line off one. Example: `moving-parts/`.
 - **Triggers:** an Empty `oag/triggers/<name>` with Box min/max; **Make trigger from mesh**
   makes one from each selected mesh's bounds. The module hears `TriggerEnter`/`TriggerExit`.
 - **Effect preview and export:** **Preview effect** loads an effect TOML onto the active
