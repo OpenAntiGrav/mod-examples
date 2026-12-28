@@ -464,7 +464,9 @@ fn mod_fragment(input: ModInput) -> vec4<f32> {
   and a **track surface**: an art mesh with `oag_shader = "<name>"` (Blender object panel, *Shader*)
   in a track file of the same mod. No module needed; the material is drawn first and stays when the
   shader is missing or refused (one report line); a mod switched off takes its tracks with it.
-  Keep such meshes unlit (`oag_lit` off): the shader gets no scene lighting. `surface_texture(uv)` reads the
+  Keep such meshes unlit (`oag_lit` off): the shader gets no scene lighting. Opaque
+  and cut-out materials only (a cut-out's holes are kept); `alpha`, `additive` and `unblended`
+  materials are left out with a report line. `surface_texture(uv)` reads the
   material's texture (white elsewhere), `input.uv` is the mesh's own, `input.colour` its vertex
   colour. Scalars are the header's defaults; no `engine_texture`; not on moving meshes or pad
   plates; no glow. The shader changes no state hash and does not make the mod MODDED.
