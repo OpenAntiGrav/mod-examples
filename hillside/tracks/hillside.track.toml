@@ -52,13 +52,13 @@ intensity = 0.6
 host = { entry = "Data\\Environments\\03_Track\\track.vex", name = "Data\\Environments\\03_Track\\Textures\\Airship.tga" }
 
 [[art.texture]]
-host = { entry = "Data\\Environments\\03_Track\\track.vex", name = "Data\\Environments\\03_Track\\Textures\\Bush.tga" }
+host = { entry = "Data\\Environments\\03_Track\\track.vex", name = "Data\\Environments\\03_Track\\Textures\\Bush.tga", also = [{ entry = "Data\\Environments\\02_Track\\track.vex", name = "Data\\Environments\\02_Track\\Textures\\tree117l_NOMIP.tga" }] }
 
 [[art.texture]]
 image = "hillside_chevron.png"
 
 [[art.texture]]
-host = { entry = "Data\\Environments\\03_Track\\track.vex", name = "Data\\Environments\\GenericTrackTextures\\_wall6_1.tga" }
+host = { entry = "Data\\Environments\\03_Track\\track.vex", name = "Data\\Environments\\GenericTrackTextures\\_wall6_1.tga", also = [{ entry = "Data\\Environments\\16_Track\\track.vex", name = "Data\\Environments\\GenericTrackTextures\\_pitwall6_1.tga" }] }
 
 [[art.texture]]
 host = { entry = "Data\\Environments\\03_Track\\track.vex", name = "Data\\Environments\\03_Track\\Textures\\_pod2_ceiling.tga" }
@@ -67,7 +67,7 @@ host = { entry = "Data\\Environments\\03_Track\\track.vex", name = "Data\\Enviro
 host = { entry = "Data\\Environments\\03_Track\\track.vex", name = "Data\\Environments\\03_Track\\Textures\\Metalbase1.tga" }
 
 [[art.texture]]
-host = { entry = "Data\\Environments\\03_Track\\track.vex", name = "Data\\Environments\\GenericTrackTextures\\billboard8.tga" }
+host = { entry = "Data\\Environments\\03_Track\\track.vex", name = "Data\\Environments\\GenericTrackTextures\\billboard8.tga", also = [{ entry = "Data\\Environments\\12_Track\\track.vex", name = "Data\\Environments\\GenericTrackTextures\\billboard8.tga" }] }
 
 [[art.texture]]
 host = { entry = "Data\\Environments\\03_Track\\track.vex", name = "Data\\Environments\\GenericTrackTextures\\startline_tower2.tga" }
@@ -88,7 +88,7 @@ host = { entry = "Data\\Environments\\03_Track\\track.vex", name = "Data\\Enviro
 host = { entry = "Data\\Environments\\03_Track\\track.vex", name = "Data\\Pads\\Textures\\whitenonalpha.tga" }
 
 [[art.texture]]
-host = { entry = "Data\\Environments\\03_Track\\track.vex", name = "Data\\Environments\\GenericTrackTextures\\_surface6_1.tga" }
+host = { entry = "Data\\Environments\\03_Track\\track.vex", name = "Data\\Environments\\GenericTrackTextures\\_surface6_1.tga", also = [{ entry = "Data\\Environments\\08_Track\\track.vex", name = "Data\\Environments\\08_Track\\Textures\\_surface5_clean1.tga" }] }
 
 [[art.texture]]
 host = { entry = "Data\\Environments\\03_Track\\track.vex", name = "Data\\Environments\\GenericTrackTextures\\startline_laser_ADD_GLOW.tga" }

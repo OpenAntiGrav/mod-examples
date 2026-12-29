@@ -277,8 +277,8 @@ pictures of the other disc with a sheet to choose from. An engine older than `al
 host = { entry = "...", name = "...", also = [{ entry = "...", name = "..." }] }
 ```
 
-The road and wall pictures of `checkpoint-circuit/` are not on the PS2 disc: there its road is not
-drawn. Race on both discs before you offer both.
+An `also` row names the picture to draw on a disc that lacks the first one. `hillside/` and
+`checkpoint-circuit/` have some; a script sets them as the image's `oag_host_also`.
 
 ## From scripts
 

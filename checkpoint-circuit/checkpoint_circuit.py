@@ -311,12 +311,20 @@ for name, (x, y), (sx, sy), props in TRIGGERS:
 # Art: the road and pit surface, the walls, gates over the checkpoints, a grass ground.
 IMAGES, MATS, ART = {}, {}, []
 
+# Pulse's PS2 disc does not have these pictures: what to draw there instead, per picture.
+ALSO = {
+    "_surface6_1.tga": [["Data\\Environments\\08_Track\\track.vex", "Data\\Environments\\08_Track\\Textures\\_surface5_clean1.tga"]],
+    "_wall6_1.tga": [["Data\\Environments\\16_Track\\track.vex", "Data\\Environments\\GenericTrackTextures\\_pitwall6_1.tga"]],
+}
+
 
 def host(name, folder=TEX):
     if name not in IMAGES:
         img = bpy.data.images.new(name, 8, 8)
         img["oag_host_entry"] = HOST
         img["oag_host_name"] = folder + name
+        if name in ALSO:
+            img["oag_host_also"] = json.dumps(ALSO[name])
         IMAGES[name] = img
     return IMAGES[name]
 

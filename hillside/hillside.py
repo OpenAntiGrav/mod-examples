@@ -15,6 +15,7 @@ OAG_ADDON_DIR names the add-on's parent directory (default: the engine checkout 
 mounted in as assets/mods/examples, i.e. ../../../../scripts/blender from here).
 """
 
+import json
 import math
 import os
 import random
@@ -194,6 +195,14 @@ for i in range(1, N + 1):
 # Images: host references carry a name and no pixels; own ones are PNG files.
 IMAGES = {}
 
+# Pulse's PS2 disc does not have these pictures: what to draw there instead, per picture.
+ALSO = {
+    "_surface6_1.tga": [["Data\\Environments\\08_Track\\track.vex", "Data\\Environments\\08_Track\\Textures\\_surface5_clean1.tga"]],
+    "_wall6_1.tga": [["Data\\Environments\\16_Track\\track.vex", "Data\\Environments\\GenericTrackTextures\\_pitwall6_1.tga"]],
+    "billboard8.tga": [["Data\\Environments\\12_Track\\track.vex", "Data\\Environments\\GenericTrackTextures\\billboard8.tga"]],
+    "Bush.tga": [["Data\\Environments\\02_Track\\track.vex", "Data\\Environments\\02_Track\\Textures\\tree117l_NOMIP.tga"]],
+}
+
 
 def host(name, folder=TEX):
     """A Texture node of 03_Track by its full asset path (names read off the disc with
@@ -202,6 +211,8 @@ def host(name, folder=TEX):
         img = bpy.data.images.new(name, 8, 8)
         img["oag_host_entry"] = HOST
         img["oag_host_name"] = folder + name
+        if name in ALSO:
+            img["oag_host_also"] = json.dumps(ALSO[name])
         IMAGES[name] = img
     return IMAGES[name]
 
