@@ -270,8 +270,8 @@ def board(name, fork, branch, faces):
     v, f = box(centre, ALONG[i], RIGHT[i], 0.8, BOARD_WIDE, -high, high)
     frame = mesh_object(ctx, f"{name} board", v, f, colour="wall", origin=centre)
     for face, side in zip(faces, (1.0, -1.0)):
-        # The branch's arrow leans to the side it is on.
-        lean = math.radians(-45 if branch and face == "go" else 0)
+        # An arrow points down at its road: the branch's lies to the right of the board.
+        lean = math.radians((-135 if branch else 180) if face == "go" else 0)
 
         def spot(x, y, out):
             x, y = x * math.cos(lean) - y * math.sin(lean), x * math.sin(lean) + y * math.cos(lean)
