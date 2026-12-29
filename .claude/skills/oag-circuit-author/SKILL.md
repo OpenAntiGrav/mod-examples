@@ -240,7 +240,11 @@ How it runs:
    gate opens at once.
 4. `oag_gives_way`: the seconds after which it opens by itself for a craft that waits, 1 to 600.
    15 when absent, 0 for never. Leave it on unless the race may truly stand still.
-5. Show which way is open where a player still can choose.
+5. Show which way is open where a player still can choose: a board over each way, 1.6 seconds of
+   driving before the fork, with a cross or an arrow and not the colour alone. To turn it with the
+   gate, give it and **each of its children** the gate's `oag_anim` name and the same `oag_loop`,
+   `oag_on`, `oag_off` and `oag_gives_way`. A child without them plays by itself in a loop.
+   `switchyard/switchyard.py` does it.
 
 Who gives the order:
 

@@ -90,10 +90,10 @@ prev = [6, 7]
 next = [8, -1]
 
 [counts]
-collision_nodes = 10
+collision_nodes = 19
 speedup_pads = 4
 weapon_pads = 3
-art_meshes = 72
+art_meshes = 104
 triggers = 2
 
 [channels]
