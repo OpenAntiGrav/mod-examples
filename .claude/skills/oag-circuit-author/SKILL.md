@@ -57,7 +57,13 @@ Every change of the line moves everything that stands beside it. So work in this
 - The engine lays the grid from the start slot: 8 craft in two columns 20 apart, one
   craft every 19.8 units. The front craft stands about 15 units behind the line.
 - So plan about 170 units of road before the line for the grid: straight, level, no pads.
-- A track file has no start gantry. The countdown is on the HUD.
+- A start gantry is art, and its counting board is `[art.start_board]`: name one flat 4 by 1
+  mesh, texture coordinates 0 to 1. In Blender, set the custom property `oag_start_board` on it. The
+  host title's own card counts on it. Pure has no such card and draws nothing there.
+- Check from the first and the last grid place that the board is seen whole. Over the lap line the
+  front craft lost the top of one. A board 90 units past the line, its lower edge 12 up, was whole.
+- Keep the road straight behind the line for the whole grid. On a bend some hosts can stand the
+  last craft beside the road, where it falls.
 
 ## Turns, slopes and jumps: what the discs do
 
@@ -104,9 +110,14 @@ Tech de Ra, Fort Gale), all four classes:
 - The next bend starts 70 units or more after the landing. 70 is Phantom at Arc Prime.
 
 **How to build a jump.** Leave the floor out for a stretch. The spline and the walls run
-on across it. One small jump that all four classes cleared: a ramp 14 up over 200 units,
-40 units without floor, then 300 units down. It gave 0.3 s in the air in Venom and 0.65 s
-in Phantom.
+on across it. One small jump that a craft alone cleared in all four classes: a ramp 14 up over 200
+units, 40 units without floor, then 300 units down. It gave 0.3 s in the air in Venom and 0.65 s in
+Phantom. A second build of it gave 0.23 s in Venom and 0.17 to 0.35 s in Phantom.
+
+- End the ramp exactly at the hole. A flat lip of 11 units before it made a slow craft fall in 11
+  times.
+- Race eight craft over it too. In Venom one to three opponents fell into the 40 unit hole on the
+  first lap, over three races. With a 20 unit hole none did, but the jump was only 0.08 s.
 
 **Leave room for a slow craft.** A craft that falls in is put back a short way before the
 hole, and it comes slowly. The same jump with a 60 unit hole was fine at race speed, but
@@ -186,11 +197,48 @@ both under an upper road. Then drive off the upper road and check where the craf
 - Which pads each race mode arms: `[pads.<mode>]`, `docs/formats/track-file.md`,
   "Pads per race mode".
 
+## Track parts that move
+
+Keyframes on a floor or wall move its collision: a lift, a gate, a sliding floor. Example:
+`moving-parts/`, built by the engine's `scripts/blender/moving_parts.py`. A script sets the custom
+properties `oag_loop`, `oag_on`, `oag_emit` and `oag_track_channels` (`docs/tools/blender.md`).
+
+1. Tag the mesh `floor` or `wall`. Give it location or rotation keyframes.
+2. Parent its picture to it.
+3. On the keyframed object set **Motion**: `loop`, or `clamp` to stay at the last key.
+4. To start it on a trigger, use one channel name, `<mod id>/<name>`, in three places: **Emit** on
+   the trigger (an Empty `oag/triggers/<name>`), **Channels published** on the scene, **Start on** on
+   the keyframed object. **Start on value** is optional: only that value starts it. Miss one of the
+   three and the gate stays shut; the load report says so.
+5. A floor takes a craft along (`oag_carries`). Turn that off to let it slide away under one.
+6. **Caught by a moving part** (`track.trapped`) is `put_back` or `destroyed`. In Time Trial and
+   Speed Lap a caught craft is always put back.
+
+How it runs:
+
+- Without **Start on** a part moves from the first tick. With it, it starts when a craft enters the
+  trigger. A start while it moves is ignored. One that ends elsewhere than it began plays once.
+- A moving wall pushes a craft and costs shield.
+- Opponents wait at a shut gate, or take an open branch if they are still 330 units before the
+  fork. Put a gate's trigger well before the gate, or they stand there for 20 seconds.
+- Opponents do not ride lifts. Keep their line off one.
+- A lift that stops dead at 30 units a second throws a craft about 10 units up. Slow it down
+  before the top.
+
+The export and the reader refuse, by name:
+
+- a moving mag floor, reset surface, cage, pad, trigger, start or spline;
+- a point faster than 120 units a second, or an animation longer than 120 seconds;
+- a `loop` that ends elsewhere than it began;
+- `STEP` keys, an animated size, two animations on one collider;
+- more than 64 moving colliders, or **Start on value** without **Start on**.
+
 ## Light
 
 How it works:
 
-- Each spline point has a light scale, 0 to 255. It sets how bright a craft is there.
+- Each spline point has a light scale, 0 to 255. It sets how bright a craft is there. A branch
+  has its own: give it the same values as the main path where the two share road.
   255 is full. Pulse and Pure on PSP hosts use it.
 - In Blender, a spline's **Cover light** below 255 lowers it wherever art is overhead.
 - `COLOR_0` is the baked light on the art. It does not set the light on the craft.
@@ -216,6 +264,22 @@ How it works:
   makes a curve you can edit.
 - Axes: Blender `(x, y, z)` is format `(x, -z, y)`.
 
+## Another disc of the same title
+
+A circuit made with Pulse's PSP disc also races on the PS2 disc, which lacks some pictures. The
+engine looks in the named circuit first, then in the `also` places of that texture in their order,
+then for the same picture elsewhere on the disc. What it does not find draws nothing, and the load
+report names it. `just suggest-host-textures TRACK IMAGE OTHER OUT` (engine source) lists the nearest
+pictures of the other disc with a sheet to choose from. An engine older than `also` refuses the file.
+
+```toml
+[[art.texture]]
+host = { entry = "...", name = "...", also = [{ entry = "...", name = "..." }] }
+```
+
+The road and wall pictures of `checkpoint-circuit/` are not on the PS2 disc: there its road is not
+drawn. Race on both discs before you offer both.
+
 ## From scripts
 
 - `hillside.py` and `checkpoint_circuit.py` import the add-on and build a scene headless.
@@ -236,9 +300,11 @@ One line each. The full meaning is in `docs/formats/track-file.md`, the schema i
 | `[track]` `id`, `title`, `glb` | identity and the geometry file |
 | `[track]` `host`, `titles` | the disc the art borrows from, and who is offered the circuit |
 | `[track]` `air_seconds` | time in the air before a put-back |
+| `[track]` `trapped` | what happens to a craft a moving part catches |
 | `[spline]`, `[[spline.path]]`, `[[spline.junction]]`, `[counts]` | checked against the glb |
 | `[art]`, `[art.sun]`, `[art.skybox]`, `[art.lensflare]`, `[[art.light]]`, `[[art.texture]]` | sky, light and textures |
 | `[[art.camera]]`, `[art.screen]` | trackside cameras, and a mesh that shows the race |
+| `[art.start_board]` | the mesh that counts down at the start |
 | `[[art.effect]]` | a particle effect of the host title |
 | `[[art.section]]` | what can be seen from where, for a heavy circuit |
 | `[pads.<mode>]` | which pads a race mode arms |
@@ -275,14 +341,16 @@ Run these on the finished files.
    - `at [x, y, z]` is in the format's axes. `grounded 0.0` means the craft flies: count
      those lines for the time in the air. (`in the air` counts weapons.) The line names no
      lap and no path; tell them apart by position.
-   - There is no log line for a put-back. In `run.log`, look for a jump in position or a
-     sudden loss of speed. More than 10 units between two ticks is a strong sign. This is
-     a hint, not a count.
+   - Each put-back is one line at debug level: `put back: craft N, cause, at [x, y, z]`.
+     Set `RUST_LOG=warn,oag=debug` and add `2>&1` after `> run.log`. Craft 0 is yours. The
+     place is where it was put, not where it fell. The causes: `airborne`, `distance`, `reset`,
+     `stalled`, `caught` (a moving part), `wrecked`, and `beneath` and `cage`. A fall into a hole
+     mostly reads `distance`.
    - `--trace-out` does not fly the autopilot. Use `--log-every` with `--screenshot`.
 
 3. **Eight craft, every class, several seeds.** The same command with
    `--mode single_race --seed N`. The log lines follow only your craft. For opponents,
-   the only warning is `reset: craft N respawned ... giving up`. Watch a race too.
+   look for `put back: craft N`. Watch a race too.
 4. **Places of interest.** Add `--collision`. `--pose X,Y,Z,YAW` starts the craft at a
    chosen spot: position in the format's axes, `YAW` in degrees, 0 along the track.
 5. **Gaps, pads and loops** (needs the engine source).
@@ -301,58 +369,14 @@ Run these on the finished files.
 9. **Drive it yourself.** The autopilot shows that a line can be driven, not how it
    feels.
 
-## Track parts that move
-
-An animation can move collision: a lift, a gate, a sliding floor. The picture parented to the
-collider moves with it. Example: `moving-parts/`.
-
-**In Blender**
-
-1. Tag the mesh `floor` or `wall` and give it location or rotation keyframes.
-2. Parent its picture to it. The picture needs no settings of its own.
-3. On the object that has the keyframes, set *Motion* (`loop`, or `clamp` to hold the last key) and, for a trigger, *Start on*
-   and *Start on value*. Colliders under one keyframed object or Empty share its animation.
-4. Per floor: *Takes craft along* (`oag_carries`, default on). Off, it slides away under a craft; a
-   floor that rises lifts the craft either way.
-5. Per track: *Caught by a moving part* (`[track] trapped`): `"put_back"` (default) or `"destroyed"`.
-
-**In a race**
-
-- Without *Start on* a part runs from the race's first tick. With it, it starts one tick after a craft
-  enters a trigger that sends that channel, or after a module sends it.
-- A start is ignored while the part moves. Afterwards it plays again only if it ended where it began.
-- Every machine, a replay and a rewind have the parts at the same place.
-- A craft with no room left is put back on the road, clear of everything that moves (up to 5 shield), or
-  destroyed. In Time Trial and Speed Lap it is always put back and the lap counts.
-- A moving wall pushes, and costs shield by the speed of the hit.
-- Opponents slow down and wait at a shut gate. At a fork they take an open arm if it is sooner, up to
-  330 units before the split. At a gate only a trigger can open they count as stuck after 20 seconds.
-- Opponents do not ride a lift. A floor on their line that is away is a shut gate to them.
-
-**What is refused**, at the export and when the file is read, with the object's name:
-
-- moving a mag floor, reset surface, cage, pad, trigger, the start or the line;
-- any point faster than 120 units a second;
-- an animation longer than 120 seconds, by the last key of anything it moves, the picture too;
-- a loop that ends elsewhere than it began;
-- `STEP` keys, an animated size, two animations on one collider;
-- more than 64 moving colliders;
-- *Start on value* without *Start on*.
-
-**What gets a warning** in the loader report: a wall that starts shut across the line, waits for a
-trigger, and has none between the grid and itself. It does not see a module that sends the channel.
-
 ## Known gaps
 
 - The add-on has no banking and no width per point.
-- The add-on's panel has no controls for `oag_glow`, `oag_shine`, `oag_water`, `oag_scroll`,
+- The add-on's panel has no controls for `oag_start_board`, `oag_glow`, `oag_shine`, `oag_water`, `oag_scroll`,
   `oag_section`, cameras, screen, effects or sections: they are custom properties. Import and
   export keep them. The table is in the engine's `docs/tools/blender.md`, "Cameras, a screen,
   effects and sections".
 - `oag_culled` is stored but not applied to a track file's art in a race: both sides of
   a surface are drawn.
-- On a second spline path, a craft's light is read from the main path beside it.
 - HD, 2048 and Omega: art is not exported from their circuits, and racing a track file
   with them as host is little tested.
-- With the autopilot, HD, Pure and Pulse PS2 hosts put the craft back once at tick 44.
-  This is the engine, not your circuit.

@@ -806,19 +806,8 @@ untagged rendering mesh is art. Export writes `name.track.toml` plus `name.glb`.
 - **A fork (a pit lane, a shortcut):** more than one spline path joined by the scene's
   `oag_junctions` (JSON), as baked point-mesh splines with `oag_entry`/`oag_exit` (a Curve
   spline must be one closed loop). `checkpoint-circuit/checkpoint_circuit.py` builds one.
-- **Collision that moves:** keyframe a floor or wall object (location, rotation) and parent its
-  picture to it: one animation moves both, named after the keyframed object, whose *Motion*, *Start
-  on* and *Start on value* count for both. Only ordinary floors and walls: a mag floor, reset
-  surface, pad, trigger, the start or the line is refused by name, as is any point over 120 units a
-  second, a loop that ends where it did not begin, `STEP` keys or an animated size. Per floor,
-  *Takes craft along* (`oag_carries`, default on); per track, *Caught by a moving part*
-  (`[track] trapped = "put_back"`, the default, or `"destroyed"`). While an `oag_on` animation runs
-  another start is ignored; one that ends elsewhere than it began plays once. Slow a lift down at
-  the top (at 30 units a second a dead stop throws a craft 10 units up), hang a wall on its open
-  side so nobody gets under it, and have the line drivable at time zero. Opponents wait at a shut
-  gate, or take an open arm of a fork if they are still 330 units before it; put a gate's trigger
-  well before the gate, or they stand there for 20 seconds (the loader report warns). They do not
-  ride lifts: keep their line off one. Example: `moving-parts/`.
+- **Collision that moves** (a lift, a gate, a sliding floor): the circuit skill
+  (`oag-circuit-author`), "Track parts that move". Example: `moving-parts/`.
 - **Triggers:** an Empty `oag/triggers/<name>` with Box min/max; **Make trigger from mesh**
   makes one from each selected mesh's bounds. The module hears `TriggerEnter`/`TriggerExit`.
 - **Effect preview and export:** **Preview effect** loads an effect TOML onto the active
