@@ -63,13 +63,13 @@ host = { entry = "Data\\Environments\\03_Track\\track.vex", name = "Data\\Enviro
 host = { entry = "Data\\Environments\\03_Track\\track.vex", name = "Data\\Environments\\GenericTrackTextures\\startline_tower2.tga" }
 
 [[art.texture]]
-host = { entry = "Data\\Environments\\03_Track\\track.vex", name = "Data\\Environments\\GenericTrackTextures\\_wall6_1.tga" }
+host = { entry = "Data\\Environments\\03_Track\\track.vex", name = "Data\\Environments\\GenericTrackTextures\\_wall6_1.tga", also = [{ entry = "Data\\Environments\\16_Track\\track.vex", name = "Data\\Environments\\GenericTrackTextures\\_pitwall6_1.tga" }] }
 
 [[art.texture]]
 host = { entry = "Data\\Environments\\03_Track\\track.vex", name = "Data\\Environments\\03_Track\\Textures\\Grass.tga" }
 
 [[art.texture]]
-host = { entry = "Data\\Environments\\03_Track\\track.vex", name = "Data\\Environments\\GenericTrackTextures\\_surface6_1.tga" }
+host = { entry = "Data\\Environments\\03_Track\\track.vex", name = "Data\\Environments\\GenericTrackTextures\\_surface6_1.tga", also = [{ entry = "Data\\Environments\\08_Track\\track.vex", name = "Data\\Environments\\08_Track\\Textures\\_surface5_clean1.tga" }] }
 
 [[art.texture]]
 host = { entry = "Data\\Environments\\03_Track\\track.vex", name = "Data\\Environments\\GenericTrackTextures\\_walltop6_1.tga" }
