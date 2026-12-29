@@ -781,6 +781,7 @@ untagged rendering mesh is art. Export writes `name.track.toml` plus `name.glb`.
   A pad's class also limits what it hands out, on every title: offensive is Rocket, Missile,
   Quake, Cannon, Plasma, Shuriken and Repulser; defensive is Turbo, Shield, Autopilot, Bomb,
   Mine, LeachBeam and Disruptor. A track that classes no pad hands out as its title does.
+  In game a classed pad with no textured plate is yellow (offensive) or green (defensive).
   A pad of no set is always armed. A campaign event's own values win. A track with any `[pads]`
   table keeps its speed pads unless a `speed = false` says otherwise. A pad plate mesh names its
   pad with `oag_pad_index` so it hides with it: *Place Pad Plates* links each plate to its pad, and a
