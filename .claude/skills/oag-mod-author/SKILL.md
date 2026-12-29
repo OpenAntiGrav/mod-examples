@@ -20,6 +20,7 @@ One folder per mod, each with `oag-mod.toml` at its root. Examples to copy:
 | `hillside/` | track + track module | a track in Blender (`hillside.py`) and a module bound to that track |
 | `hologram/` | track + shader | a wall and a sign drawn through the mod's shader (`oag_shader`), no module |
 | `moving-parts/` | track | floors and walls that move: a sliding floor, a lift, a gate |
+| `switchyard/` | track + track module | gates that open and shut by lap, by the clock and by a trigger, and a module that shuts one |
 | `example-campaign/` | campaign | a campaign, a pilot, a bundled track, another mod's track |
 
 ## The manifest, `oag-mod.toml`

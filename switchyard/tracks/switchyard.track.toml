@@ -1,0 +1,131 @@
+[toml-schema]
+location = "https://openantigrav.pages.dev/mods/schemas/v1/track.tosd"
+version = "1.0.0"
+
+[track]
+id = "switchyard"
+title = "Switchyard"
+glb = "switchyard.glb"
+notes = ["example: three forks, switched by lap, by the clock and by a place on the road"]
+
+[spline]
+point_version = 263
+
+[[spline.path]]
+points = 53
+entry = 0
+exit = 1
+max_spacing_bits = 1101014336
+
+[[spline.path]]
+points = 55
+entry = 0
+exit = 1
+max_spacing_bits = 1101163514
+
+[[spline.path]]
+points = 12
+entry = 1
+exit = 2
+max_spacing_bits = 1101014336
+
+[[spline.path]]
+points = 56
+entry = 2
+exit = 3
+max_spacing_bits = 1101014336
+
+[[spline.path]]
+points = 58
+entry = 2
+exit = 3
+max_spacing_bits = 1101197984
+
+[[spline.path]]
+points = 114
+entry = 3
+exit = 4
+max_spacing_bits = 1101014368
+
+[[spline.path]]
+points = 76
+entry = 4
+exit = 5
+max_spacing_bits = 1101014336
+
+[[spline.path]]
+points = 78
+entry = 4
+exit = 5
+max_spacing_bits = 1101222252
+
+[[spline.path]]
+points = 90
+entry = 5
+exit = 0
+max_spacing_bits = 1101014368
+
+[[spline.junction]]
+prev = [8, -1]
+next = [0, 1]
+
+[[spline.junction]]
+prev = [0, 1]
+next = [2, -1]
+
+[[spline.junction]]
+prev = [2, -1]
+next = [3, 4]
+
+[[spline.junction]]
+prev = [3, 4]
+next = [5, -1]
+
+[[spline.junction]]
+prev = [5, -1]
+next = [6, 7]
+
+[[spline.junction]]
+prev = [6, 7]
+next = [8, -1]
+
+[counts]
+collision_nodes = 10
+speedup_pads = 4
+weapon_pads = 3
+art_meshes = 72
+triggers = 2
+
+[channels]
+publishes = ["oag.switchyard/points-main", "oag.switchyard/points-branch", "oag.switchyard/siding-open", "oag.switchyard/siding-shut", "oag.switchyard/yard-open", "oag.switchyard/yard-shut"]
+
+[[channels.send]]
+channel = "oag.switchyard/points-branch"
+on = "leader_lap"
+after = 1.0
+every = 2.0
+
+[[channels.send]]
+channel = "oag.switchyard/points-main"
+on = "leader_lap"
+after = 2.0
+every = 2.0
+
+[[channels.send]]
+channel = "oag.switchyard/siding-open"
+on = "go"
+after = 20.0
+every = 30.0
+
+[[channels.send]]
+channel = "oag.switchyard/siding-shut"
+on = "go"
+after = 30.0
+every = 30.0
+
+[art]
+ambient = [0.05, 0.05, 0.05]
+
+[art.skybox]
+zenith = [0.04, 0.06, 0.16]
+horizon = [0.55, 0.38, 0.3]

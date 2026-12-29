@@ -1,0 +1,31 @@
+# Switchyard: one track whose gates open and shut again and again (tracks/, rebuilt by
+# switchyard.py in Blender), and its WebAssembly track module (ext/, Rust source in guest/).
+# Three forks: one is switched by lap, one by the race's clock, one by a switch on the road. All of
+# that is in the track file and needs no code. The module adds one rule: the switch does nothing for
+# whoever is in the lead. Without the `extensions` feature the track races the same, without it.
+# The rules are in the engine's docs/formats/track-file.md, "Moving collision" and "By lap and by
+# the clock". It borrows nothing from a disc, so it runs on every title.
+
+toml-schema = { location = "https://openantigrav.pages.dev/mods/schemas/v1/mod.tosd", version = "1.0.0" }
+
+[mod]
+id = "oag.switchyard"
+name = "Switchyard"
+version = "1.0.0"
+authors = ["The OpenAntiGrav contributors"]
+license = "MIT OR Apache-2.0"
+description = "A track with forks that open and shut"
+repository = "https://github.com/OpenAntiGrav/mod-examples"
+
+[extension]
+simulation = true
+api = 1
+memory_pages = 2
+
+[extension.track]
+module = "ext/switchyard.wasm"
+track = "tracks/switchyard.track.toml"
+
+# What the module sends: the order that shuts the yard's gate.
+[channels]
+publishes = ["oag.switchyard/yard-shut"]

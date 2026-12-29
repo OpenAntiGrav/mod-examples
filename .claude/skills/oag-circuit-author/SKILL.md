@@ -199,8 +199,9 @@ both under an upper road. Then drive off the upper road and check where the craf
 
 ## Track parts that move
 
-Keyframes on a floor or wall move its collision: a lift, a gate, a sliding floor. Example:
-`moving-parts/`, built by the engine's `scripts/blender/moving_parts.py`. A script sets the custom
+Keyframes on a floor or wall move its collision: a lift, a gate, a sliding floor. Examples:
+`moving-parts/`, built by the engine's `scripts/blender/moving_parts.py`, and `switchyard/` for gates
+that open and shut again and again, built by its own `switchyard.py`. A script sets the custom
 properties `oag_loop`, `oag_on`, `oag_emit` and `oag_track_channels` (`docs/tools/blender.md`).
 
 1. Tag the mesh `floor` or `wall`. Give it location or rotation keyframes.
@@ -220,10 +221,48 @@ How it runs:
   trigger. A start while it moves is ignored. One that ends elsewhere than it began plays once.
 - A moving wall pushes a craft and costs shield.
 - Opponents wait at a shut gate, or take an open branch if they are still 330 units before the
-  fork. Put a gate's trigger well before the gate, or they stand there for 20 seconds.
+  fork. Put a gate's trigger well before the gate. A gate with an **Off** order opens by itself for
+  whoever waits (below); at any other they stand for 20 seconds and are then put back.
 - Opponents do not ride lifts. Keep their line off one.
 - A lift that stops dead at 30 units a second throws a craft about 10 units up. Slow it down
   before the top.
+
+### A gate that opens and shuts again
+
+1. Set Motion to `clamp`. The keys say one way only: open at the first key, shut at the last, or the
+   reverse.
+2. `oag_on` plays the keys forwards, `oag_off` backwards. Two channels, or one channel with
+   `oag_on_value` and `oag_off_value`. An order in the middle of a movement turns the gate round where
+   it is. If both come in one tick, `oag_on` wins.
+3. **Where it takes the road, let it stand still for 3.5 seconds after the order.** That is the time
+   the fastest craft needs to stop or be through; the loader warns below it. Behind a fork take 5: a
+   craft may have chosen its way already. Put the still time at the open end of the keys, so that the
+   gate opens at once.
+4. `oag_gives_way`: the seconds after which it opens by itself for a craft that waits, 1 to 600.
+   15 when absent, 0 for never. Leave it on unless the race may truly stand still.
+5. Show which way is open where a player still can choose.
+
+Who gives the order:
+
+| Order | How |
+| --- | --- |
+| a place on the road | a trigger with **Emit** |
+| a lap | `[[channels.send]]`, `on = "leader_lap"` (once for the race) or `"craft_lap"` (each craft) |
+| the race's clock | `[[channels.send]]`, `on = "go"`, `after` in seconds from GO |
+| anything else about the race | a module: `reply.emit` (skill `oag-mod-author`) |
+
+```toml
+[[channels.send]]
+channel = "my.track/shut"   # listed in [channels] publishes
+on = "leader_lap"
+after = 2                   # when 2 laps are done; with "go", seconds
+every = 2                   # and every 2 after that; leave out for once
+values = [1, 2, 3]          # optional: one is drawn each time, the same on every machine
+```
+
+In Blender: the panel's **Sent by lap and by the clock**. At most 16 rows. A lap cannot open the only
+road, because nobody completes one while it is shut: use the clock or a trigger there. An engine older
+than 0.6 ignores the rows without a word.
 
 The export and the reader refuse, by name:
 
@@ -309,6 +348,7 @@ One line each. The full meaning is in `docs/formats/track-file.md`, the schema i
 | `[[art.section]]` | what can be seen from where, for a heavy circuit |
 | `[pads.<mode>]` | which pads a race mode arms |
 | `[props]`, `[channels]` | values and events for mods |
+| `[[channels.send]]` | what is sent by lap and by the race's clock |
 | `[loading]`, `[preview]` | own loading screen and menu pictures |
 
 Art meshes take settings as glb node extras: `oag_blend`, `oag_glow`, `oag_shine`,
