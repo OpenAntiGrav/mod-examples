@@ -779,8 +779,8 @@ untagged rendering mesh is art. Export writes `name.track.toml` plus `name.glb`.
   3 their elimination twins) and/or `speed = false`. Modes: `time_trial`, `speed_lap`, `zone`,
   `single_race`, `eliminator`, `head_to_head`, `detonator`, `zone_battle`, `tournament` (else `single_race`'s).
   A pad's class also limits what it hands out, on every title: offensive is Rocket, Missile,
-  Quake, Cannon, Plasma, Shuriken, Repulser and Disruptor; defensive is Turbo, Shield, Autopilot,
-  Bomb, Mine and LeachBeam. A track that classes no pad hands out as its title does.
+  Quake, Cannon, Plasma, Shuriken and Repulser; defensive is Turbo, Shield, Autopilot, Bomb,
+  Mine, LeachBeam and Disruptor. A track that classes no pad hands out as its title does.
   A pad of no set is always armed. A campaign event's own values win. A track with any `[pads]`
   table keeps its speed pads unless a `speed = false` says otherwise. A pad plate mesh names its
   pad with `oag_pad_index` so it hides with it: *Place Pad Plates* links each plate to its pad, and a
